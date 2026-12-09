@@ -4,3 +4,17 @@ node_modules/
 dist/
 .env
 .pytest_cache/
+video/clips/
+video/raw/
+video/seg/
+video/vo/
+video/sheets/
+video/composition/renders/
+video/composition/node_modules/
+video/*.log
+video/vo_v1/
+video/composition/assets/clips/
+video/composition/assets/deck/
+video/composition/assets/stills/
+video/composition/assets/vo/
+video/composition/.hyperframes/

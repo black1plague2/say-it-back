@@ -219,3 +219,51 @@ def test_docs_off_in_prod(monkeypatch):
     finally:
         monkeypatch.delenv("ENV", raising=False)
         importlib.reload(main)
+
+
+# --- daily cap (I1-S1): a 24 h breaker next to the hourly one
+def test_daily_cap_blocks_calls_even_when_the_hourly_cap_has_room():
+    guard.reset()
+    guard.breaker.cap = 100
+    guard.daily_breaker.cap = 2
+    guard.record_model_call()
+    guard.record_model_call()
+    with pytest.raises(guard.ModelBusy):
+        guard.record_model_call()
+    assert guard.model_busy()
+    guard.reset()
+
+
+def test_a_refused_call_is_not_counted_against_either_cap():
+    guard.reset()
+    guard.breaker.cap = 1
+    guard.daily_breaker.cap = 5
+    guard.record_model_call()
+    with pytest.raises(guard.ModelBusy):
+        guard.record_model_call()
+    assert guard.daily_breaker.count == 1
+    guard.reset()
+
+
+def test_daily_cap_comes_from_env(monkeypatch):
+    monkeypatch.setenv("MAX_MODEL_CALLS_PER_DAY", "9")
+    guard.reset()
+    assert guard.daily_breaker.cap == 9
+    assert guard.daily_breaker.window == 24 * 3600
+    monkeypatch.delenv("MAX_MODEL_CALLS_PER_DAY")
+    guard.reset()
+    assert guard.daily_breaker.cap == guard.DEFAULT_MAX_CALLS_PER_DAY
+
+
+def test_open_daily_breaker_gives_503_on_model_endpoints(client, monkeypatch):
+    monkeypatch.setattr(main, "FIXTURE_DIR", main.Path(main.__file__).parent / "fixtures")
+    sid = client.post("/api/sessions", json={"plan_id": "blood-thinner"}).json()["session_id"]
+    guard.daily_breaker.cap = 0
+    r = client.post(f"/api/sessions/{sid}/turn", json={"text": "hi"})
+    assert r.status_code == 503 and "resting" in r.json()["detail"]
+    assert client.get("/api/sample-session").status_code == 200
+    guard.reset()
+
+
+def test_busy_message_does_not_say_demo():
+    assert "demo" not in guard.BUSY_MESSAGE.lower()

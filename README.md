@@ -37,12 +37,12 @@ flowchart TD
 
 ## What makes it different
 
-* **Repeating is not understanding.** A check in plain code catches patients who echo the helper's wording, then asks a real life question instead.
+* **Repeating is not understanding.** Every critical point ends with a real life "what would you do if" question, so a patient who only repeats the words still has to show they can use them. A check in plain code also flags word for word echoes (it misses reworded ones; see the harder test below).
 * **A ladder, not pass or fail.** Each point ends as said unprompted, said after a hint, said after re teaching, or not yet. The nurse sees how hard each one was, with the patient's own words as proof.
 * **It shows its own mistakes.** An Evaluation page publishes how often the grader gets it wrong, next to a simple baseline.
 * **The voice cannot improvise.** It only speaks lines our code produced and checked. Every dose, time and date it says is matched against the original plan line first.
 
-Related work: [Homeward](https://lablab.ai/ai-hackathons/amd-developer-hackathon-act-iii/solus/homeward-discharge-teach-back-in-12-languages) (an earlier hackathon project) also does voice teach back with nurse escalation. Say It Back adds the "what would you do" test, the parrot check, the four step ladder and a published error rate.
+Related work: Homeward (lablab.ai AMD Developer Hackathon; its project page has since been taken down) also did voice teach back with nurse escalation, and other hackathon teams have built discharge teach back helpers too. Say It Back adds the "what would you do" test, the parrot check, the four step ladder and a published error rate.
 
 ## How well the grader works
 
@@ -52,11 +52,13 @@ We wrote 180 patient replies across 30 plan points (150 English, 30 Hindi and Hi
 |---|---|---|---|
 | Agreement with labels | **97.8%** | 82.2% | 76.7% |
 | Cohen's kappa | **0.94** | 0.61 | 0.53 |
-| Parrot echoes caught | **30 of 30** | 0 of 30 | 2 of 30 |
+| Word for word echoes caught | **30 of 30** | 0 of 30 | 2 of 30 |
 | Correct answers let through | 42 of 45 | 44 of 45 | 45 of 45 |
 | Wrong or dangerous answers on critical points marked as understood | 0 of 57 | 0 of 57 | 0 of 57 |
 
 Honest reading: none of the three systems passed a dangerous answer, so safety on its own does not separate them. Say It Back wins on catching vague and parroted answers. The parrot rule was changed once after the first run; the new rule was then checked on 30 separate replies written beforehand (30 of 30 right). The labels were written by an AI (Claude), not a clinician.
+
+**Harder test (added after a judge said the echoes were too easy).** 70 newer replies, also written and labelled by an AI before grading: 40 echoes with the helper's sentence reworded, and 30 tricky ones (hedged, incomplete, wrong numbers, half right, typos). Reworded echoes caught: Say It Back 1 of 40, grader alone 0 of 40, baseline 0 of 40. So the parrot rule only catches near copies. Tricky replies judged right: 30 of 30 for Say It Back and for the grader alone, 27 of 30 for the baseline. We did not change the rule to fit this set. Run to run, a second pass over the first 180 replies changed 2 grader verdicts and no pass or fail decisions.
 
 ## AI inside
 
@@ -74,7 +76,7 @@ Plain code (no AI) decides what happens next, checks every number, catches parro
 * If the patient says they have an emergency symptom right now, a fixed message tells them to call emergency services and the session stops.
 * When the grader is unsure it marks "not yet", never "understood". The report is a prompt for a nurse conversation, not a sign off.
 * Synthetic data only. Nothing is stored after the session, and there are no accounts.
-* Limits: replies in the evaluation are written, not spoken; speech recognition was not tested on older or impaired voices; one grader run; small sample. Not a medical device.
+* Limits: replies in the evaluation are written, not spoken; speech recognition was not tested on older or impaired voices; one repeat run of the grader; small sample. Not a medical device.
 
 More: [security review](docs/SECURITY_REVIEW.md) · [design notes](docs/DESIGN.md) · [test log](docs/TEST_LOG.md)
 

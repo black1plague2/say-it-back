@@ -1,0 +1,150 @@
+{
+ "total": 120.952,
+ "captions": [
+  [
+   "b1",
+   0.0,
+   "She said she understood."
+  ],
+  [
+   "b1",
+   2.48,
+   "This is what she understood."
+  ],
+  [
+   "b1",
+   4.39,
+   "She is on a blood thinner. She thinks a normal painkiller is fine."
+  ],
+  [
+   "b2",
+   8.94,
+   "Patients go home with plans they can't use."
+  ],
+  [
+   "b2",
+   11.91,
+   "Even rewritten letters left 24.3% of key information unrecognised."
+  ],
+  [
+   "b2",
+   19.0,
+   "Teach-back works. Nurses rarely have time for it."
+  ],
+  [
+   "b3",
+   24.37,
+   "Checks whether a patient can use the plan, not just repeat it."
+  ],
+  [
+   "b3",
+   28.68,
+   "The loop runs in code. Only checked lines are spoken."
+  ],
+  [
+   "b3",
+   33.03,
+   "It shows the nurse where it did not land."
+  ],
+  [
+   "b4a",
+   35.76,
+   "A nurse picks a plan and checks the key points."
+  ],
+  [
+   "b4b",
+   42.75,
+   "The echo is caught by code."
+  ],
+  [
+   "b4b",
+   48.05,
+   "Wrong answer: one hint, one fresh explanation."
+  ],
+  [
+   "b4b",
+   54.23,
+   "In her own words: \u201cSaid after re-teaching\u201d."
+  ],
+  [
+   "b4c",
+   57.65,
+   "Still wrong on painkillers."
+  ],
+  [
+   "b4c",
+   61.72,
+   "It stays red: \u201cNot yet\u201d."
+  ],
+  [
+   "b5",
+   65.49,
+   "One page for the care team."
+  ],
+  [
+   "b5",
+   68.26,
+   "Every point has a level. Her own words are the proof."
+  ],
+  [
+   "b5",
+   71.99,
+   "A prompt for a conversation, never a sign-off."
+  ],
+  [
+   "b6",
+   75.89,
+   "Tested on 180 labelled replies."
+  ],
+  [
+   "b6",
+   79.2,
+   "Dangerous false passes: 0 of 57, for every system."
+  ],
+  [
+   "b6",
+   85.14,
+   "Parrots caught: 30 of 30 vs 2 of 30."
+  ],
+  [
+   "b6",
+   93.71,
+   "Agreement: 97.8% vs 76.7%."
+  ],
+  [
+   "b6",
+   98.46,
+   "Labels written by an AI, not a clinician."
+  ],
+  [
+   "b7",
+   101.18,
+   "Speaks only from the plan. Fixed emergency script."
+  ],
+  [
+   "b7",
+   105.75,
+   "Unsure means \u201cnot yet\u201d."
+  ],
+  [
+   "b7",
+   107.77,
+   "Synthetic data only. One grader run, speech not tested on older voices."
+  ],
+  [
+   "b8",
+   113.43,
+   "Say It Back"
+  ],
+  [
+   "b8",
+   114.54,
+   "\u201cYes, I understand\u201d is not proof."
+  ],
+  [
+   "b8",
+   117.6,
+   "Watch a sample session. No microphone needed."
+  ]
+ ]
+}

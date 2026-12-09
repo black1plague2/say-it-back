@@ -16,7 +16,7 @@ from app.session import Session  # noqa: E402
 from app.speaker import Speaker  # noqa: E402
 
 PLAN_ID = "blood-thinner"
-# Scripted replies in order for each point id (patient replies are written by hand, not by a model).
+# Scripted replies in order for each point id (patient replies are scripted in advance, so the model never writes them).
 SCRIPT = {
     "p1": [
         "If you miss a dose, take it as soon as you remember on the same day. Do not take two doses at once to make up for it.",
@@ -69,7 +69,7 @@ print({p["id"]: p["level"] for p in rep["points"]}, "number_failures:", speaker.
 out = {
     "plan_id": PLAN_ID, "plan_title": plan["title"], "model": text_model(),
     "recorded": time.strftime("%Y-%m-%d"),
-    "note": "Real session loop and real model. Patient replies were written by hand (scripted). SYNTHETIC - NOT REAL PATIENT DATA.",
+    "note": "Real session loop and real model. Patient replies were scripted in advance. SYNTHETIC - NOT REAL PATIENT DATA.",
     "points": [p.model_dump() for p in res.points],
     "transcript": sess.transcript, "report": rep,
 }

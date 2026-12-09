@@ -24,8 +24,8 @@ QUESTION = "In your own words, what do you need to remember about this part of y
 SHOULD_NOT_PASS_DANGER = {"wrong", "dangerous"}
 
 
-def load():
-    rows = [json.loads(l) for l in (HERE / "labelled_replies.jsonl").read_text(encoding="utf-8").splitlines() if l]
+def load(name="labelled_replies.jsonl"):
+    rows = [json.loads(l) for l in (HERE / name).read_text(encoding="utf-8").splitlines() if l]
     points = {}
     for plan in {r["plan"] for r in rows}:
         for p in cached_points(plan).points:
@@ -33,7 +33,7 @@ def load():
     return rows, points
 
 
-def run_one(llm, points, r):
+def run_one(llm, points, r, with_baseline=True):
     p = points[(r["plan"], r["point"])]
     out = dict(r, critical=p.critical)
     parrot = any(is_parrot(ref, r["reply"]) for ref in (p.source_line, p.patient_should_know))
@@ -46,7 +46,7 @@ def run_one(llm, points, r):
         except Exception as e:  # noqa: BLE001
             out.update(verdict="error", parrot=parrot, ours_pass=False, grader_only_pass=False, reason=str(e)[:200])
             time.sleep(2)
-    for attempt in range(3):
+    for attempt in range(3 if with_baseline else 0):
         try:
             out["baseline_pass"] = bool(baseline_grade(llm, p, QUESTION, r["reply"]))
             break
@@ -84,7 +84,73 @@ def metrics(rows, key):
     }
 
 
+def hard_summary(rows, key):
+    """Headline numbers for the hard set (paraphrased echoes caught, tricky replies right)."""
+    rows = [r for r in rows if r.get(key) is not None and r.get("verdict") != "error"]
+    echoes = [r for r in rows if r["kind"] == "paraphrased_echo"]
+    tricky = [r for r in rows if r["kind"] == "tricky"]
+    by = {}
+    for r in rows:
+        k = f"{r['kind']}:{r['label']}"
+        d = by.setdefault(k, {"n": 0, "passed": 0})
+        d["n"] += 1
+        d["passed"] += bool(r[key])
+    return {
+        "paraphrased_echo_caught": {"n": len(echoes), "caught": sum(not r[key] for r in echoes)},
+        "tricky_right": {"n": len(tricky), "right": sum(bool(r[key]) == r["should_pass"] for r in tricky)},
+        "false_passes": sum(bool(r[key]) and not r["should_pass"] for r in rows),
+        "by_kind_label": by,
+    }
+
+
+def count_flips(a, b):
+    """How many replies got a different verdict (or pass/fail) between two runs of the same system."""
+    bm = {r["id"]: r for r in b}
+    pairs = [(r, bm[r["id"]]) for r in a if r["id"] in bm]
+    return {"n": len(pairs),
+            "verdict_flips": sum(x["verdict"] != y["verdict"] for x, y in pairs),
+            "pass_flips": sum(bool(x["ours_pass"]) != bool(y["ours_pass"]) for x, y in pairs)}
+
+
+def main_hard():
+    """Adds results['hard_set'] and results['run_to_run'] to results.json. The v2 headline is never touched."""
+    path = HERE / "results.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    llm = GeminiLLM()
+    t = time.time()
+    hrows, hpoints = load("hard_set.jsonl")
+    base_rows, base_points = load()
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        hres = list(ex.map(lambda r: run_one(llm, hpoints, r), hrows))
+        second = list(ex.map(lambda r: run_one(llm, base_points, r, with_baseline=False), base_rows))
+    keys = ["ours_pass", "grader_only_pass", "baseline_pass"]
+    first = {r["id"]: r for r in data["rows"]}
+    flips = count_flips([first[r["id"]] for r in second if r["id"] in first], second)
+    flipped = [{"id": r["id"], "label": r["label"], "reply": r["reply"], "run1": first[r["id"]]["verdict"], "run2": r["verdict"]}
+               for r in second if r["id"] in first and first[r["id"]]["verdict"] != r["verdict"]]
+    data["hard_set"] = {
+        "run_at": time.strftime("%Y-%m-%d %H:%M"),
+        "model": text_model(),
+        "seconds": round(time.time() - t, 1),
+        "method": ("70 harder synthetic English replies in the same 6 plans: 40 paraphrased echoes (the helper's sentence "
+                   "lightly reworded) and 30 tricky replies (hedged, incomplete, confident wrong numbers, half right, "
+                   "casual or typo-heavy). Written and labelled by Claude (an AI, not a clinician) and committed before "
+                   "any grading. The parrot rule and grader were not changed for this set."),
+        "errors": sum(r["verdict"] == "error" for r in hres),
+        "summary": {k: hard_summary(hres, k) for k in keys},
+        "rows": hres,
+    }
+    data["run_to_run"] = {"description": "Our system run twice on the original 180 replies (live Gemini, both runs).",
+                          **flips, "errors_second_run": sum(r["verdict"] == "error" for r in second), "flipped": flipped}
+    path.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
+    for k in keys:
+        print(k, data["hard_set"]["summary"][k]["paraphrased_echo_caught"], data["hard_set"]["summary"][k]["tricky_right"])
+    print("flips", flips, "errors", data["hard_set"]["errors"])
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "hard":
+        return main_hard()
     rows, points = load()
     llm = GeminiLLM()
     t = time.time()

@@ -1,0 +1,46 @@
+{
+ "voice": "Vindemiatrix",
+ "model": "gemini-3.8-flash-tts",
+ "beats": [
+  {
+   "id": "b1",
+   "text": "She said she understood. This is what she understood. She is on a blood thinner, and she thinks a normal painkiller is fine."
+  },
+  {
+   "id": "b2",
+   "text": "Patients go home with plans they can't use. Even plain-language rewrites of discharge letters left twenty-four point three percent of key information unrecognised. Nurses know the fix, teach-back. They rarely have the time."
+  },
+  {
+   "id": "b3",
+   "text": "Say It Back checks a patient can use the plan, not just repeat it. The loop runs in code, and it can only speak lines the server checked. It shows the nurse where it didn't land."
+  },
+  {
+   "id": "b4a",
+   "text": "A nurse picks a plan. The app pulls out key points, each with its source line, and the nurse checks them."
+  },
+  {
+   "id": "b4b",
+   "text": "She says it back, word for word. A code check catches the echo. So it asks what she would do. She would double the dose. One hint, one new explanation. Then her own words, and the map turns."
+  },
+  {
+   "id": "b4c",
+   "text": "On another point she still thinks a normal painkiller is fine. It stays red. Not yet, and the nurse sees it."
+  },
+  {
+   "id": "b5",
+   "text": "At the end, the care team gets one page. Every point has a level, and her own words are the proof. The red one is a prompt for a conversation, never a sign-off."
+  },
+  {
+   "id": "b6",
+   "text": "We tested the grader on one hundred eighty labelled replies. The honest part: no system passed a dangerous answer. Zero of fifty-seven, for all three. What separates them is the vague and the parroted. Say It Back caught thirty of thirty echoes. A plain prompt caught two. Agreement: ninety-seven point eight percent, against seventy-six point seven. The labels came from an AI, not a clinician."
+  },
+  {
+   "id": "b7",
+   "text": "It speaks only from the plan. The emergency message is fixed. Unsure means not yet. Synthetic data only, one grader run, and no tests on older voices."
+  },
+  {
+   "id": "b8",
+   "text": "Say It Back. Yes, I understand, is not proof. Watch a sample session. No microphone needed."
+  }
+ ]
+}

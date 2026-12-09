@@ -29,7 +29,7 @@ function Player({ sample }: { sample: SampleSession }) {
             <Link className="btn big" to="/report/sample"><FileText size={20} aria-hidden="true" />See the report</Link>
           </div>
         ) : (
-          <p className="status">Recorded session. The patient's replies were written by hand.</p>
+          <p className="status">Recorded session. The patient's replies were scripted in advance.</p>
         )}
         <div className="rbar" role="group" aria-label="Replay controls">
           <button className="btn" onClick={r.toggle}>

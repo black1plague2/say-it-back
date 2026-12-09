@@ -23,3 +23,7 @@ This is a focused review in security-audit guidance mode, not a full audit. It's
 ## Needs validation (owner side)
 - A GCP budget and alert on the project. This can't be seen from source.
 - The Cloud Run service account should have only `roles/aiplatform.user`, not Editor.
+
+## 9 Dec follow-up (improvement loop, round 1)
+- **I1-S1 (medium), fixed:** a rolling 24-hour cap on model calls now sits next to the hourly one (`MAX_MODEL_CALLS_PER_DAY`, default 4,000). Every Gemini and TTS call goes through `guard.record_model_call()`, which refuses and counts nothing once either cap is used up. Live settings: 600 an hour and 3,000 a day. A ₹1,700 billing budget alert backs this up, but it only warns.
+- Cloud Run setup was checked: the runtime service account has only `roles/aiplatform.user` and no keys, scaling is capped at 2 instances, and there are no secrets in the env.

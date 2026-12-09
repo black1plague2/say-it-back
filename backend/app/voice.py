@@ -140,7 +140,7 @@ class GeminiVoice:
 
         def go(model: str) -> str:
             cfg = types.GenerateContentConfig(temperature=0) if "transcribe" not in model else None
-            guard.breaker.record()
+            guard.record_model_call()
             r = get_client().models.generate_content(
                 model=model,
                 contents=[TRANSCRIBE_PROMPT, types.Part.from_bytes(data=audio, mime_type=mime)],
@@ -162,7 +162,7 @@ class GeminiVoice:
         from google.genai import types
 
         def go(model: str) -> bytes:
-            guard.breaker.record()
+            guard.record_model_call()
             r = get_client().models.generate_content(
                 model=model, contents=text,
                 config=types.GenerateContentConfig(

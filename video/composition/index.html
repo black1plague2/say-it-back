@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:'Figtree';src:url('assets/fonts/Figtree.ttf') format('truetype');font-weight:100 900}
+:root{--stage:#0B1220;--ink:#F8FAFC;--soft:#94A3B8}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--stage)}
+#root{position:relative;width:1920px;height:1080px;background:var(--stage);font-family:"Figtree",sans-serif}
+#frame{position:absolute;left:152px;top:0;width:1616px;height:909px;overflow:hidden;background:#fff}
+.media{position:absolute;left:0;top:0;width:1616px;height:909px;object-fit:cover;object-position:top}
+img.still{height:auto;object-fit:initial}
+#band{position:absolute;left:0;top:909px;width:1920px;height:171px;background:var(--stage)}
+.cap{position:absolute;left:380px;width:1160px;top:909px;height:171px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink);font-weight:700;font-size:46px;line-height:1.18;letter-spacing:-.01em;z-index:50}
+.tag{position:absolute;left:40px;top:971px;border:2px dashed var(--soft);color:var(--soft);font-weight:700;font-size:28px;letter-spacing:.06em;text-transform:uppercase;padding:6px 16px;border-radius:8px;z-index:60}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="120.952" data-width="1920" data-height="1080">
+<div id="band"></div>
+<div id="frame">
+<video id="m1" class="clip media"  data-start="0.000" data-duration="5.500" data-track-index="1" style="z-index:1" data-media-start="6.0" src="assets/clips/v2_report.mp4" muted playsinline></video>
+<img id="m2" class="clip media"  data-start="5.300" data-duration="3.844" data-track-index="0" style="z-index:2" src="assets/deck/01.jpg">
+<img id="m7" class="clip media"  data-start="8.944" data-duration="8.685" data-track-index="1" style="z-index:7" src="assets/deck/02.jpg">
+<img id="m8" class="clip media"  data-start="17.429" data-duration="7.142" data-track-index="0" style="z-index:8" src="assets/deck/03.jpg">
+<video id="m12" class="clip media"  data-start="24.371" data-duration="3.800" data-track-index="0" style="z-index:12" data-media-start="0.5" src="assets/clips/v2_landing.mp4" muted playsinline></video>
+<img id="m13" class="clip media"  data-start="27.971" data-duration="4.097" data-track-index="1" style="z-index:13" src="assets/deck/05.jpg">
+<img id="m14" class="clip media"  data-start="31.868" data-duration="4.096" data-track-index="0" style="z-index:14" src="assets/deck/06.jpg">
+<img id="m18" class="clip media"  data-start="35.764" data-duration="3.342" data-track-index="0" style="z-index:18" src="assets/stills/plans.png" class="still">
+<img id="m19" class="clip media"  data-start="38.906" data-duration="4.041" data-track-index="1" style="z-index:19" src="assets/stills/review.png" class="still">
+<video id="m22" class="clip media"  data-start="42.747" data-duration="15.099" data-track-index="0" style="z-index:22" data-media-start="0.3" src="assets/clips/v2_replay.mp4" muted playsinline></video>
+<video id="m27" class="clip media"  data-start="57.646" data-duration="8.048" data-track-index="1" style="z-index:27" data-media-start="37.0" src="assets/clips/v2_replay.mp4" muted playsinline></video>
+<video id="m31" class="clip media"  data-start="65.494" data-duration="10.591" data-track-index="1" style="z-index:31" data-media-start="3.0" src="assets/clips/v2_report.mp4" muted playsinline></video>
+<video id="m36" class="clip media"  data-start="75.885" data-duration="15.400" data-track-index="0" style="z-index:36" data-media-start="0" src="assets/clips/v2_evaluation.mp4" muted playsinline></video>
+<img id="m37" class="clip media"  data-start="91.085" data-duration="10.297" data-track-index="1" style="z-index:37" src="assets/deck/07.jpg">
+<img id="m43" class="clip media"  data-start="101.182" data-duration="12.445" data-track-index="1" style="z-index:43" src="assets/deck/08.jpg">
+<img id="m47" class="clip media"  data-start="113.427" data-duration="7.525" data-track-index="1" style="z-index:47" src="assets/deck/09.jpg">
+</div>
+<div id="c3" class="clip cap" data-start="0.000" data-duration="2.602" data-track-index="4" style="z-index:3"><span>She said she understood.</span></div>
+<div id="c4" class="clip cap" data-start="2.482" data-duration="2.028" data-track-index="5" style="z-index:4"><span>This is what she understood.</span></div>
+<div id="c5" class="clip cap" data-start="4.390" data-duration="4.674" data-track-index="4" style="z-index:5"><span>She is on a blood thinner. She thinks a normal painkiller is fine.</span></div>
+<div id="c9" class="clip cap" data-start="8.944" data-duration="3.085" data-track-index="4" style="z-index:9"><span>Patients go home with plans they can't use.</span></div>
+<div id="c10" class="clip cap" data-start="11.909" data-duration="7.214" data-track-index="5" style="z-index:10"><span>Even rewritten letters left 24.3% of key information unrecognised.</span></div>
+<div id="c11" class="clip cap" data-start="19.004" data-duration="5.488" data-track-index="4" style="z-index:11"><span>Teach-back works. Nurses rarely have time for it.</span></div>
+<div id="c15" class="clip cap" data-start="24.371" data-duration="4.424" data-track-index="4" style="z-index:15"><span>Checks whether a patient can use the plan, not just repeat it.</span></div>
+<div id="c16" class="clip cap" data-start="28.675" data-duration="4.479" data-track-index="5" style="z-index:16"><span>The loop runs in code. Only checked lines are spoken.</span></div>
+<div id="c17" class="clip cap" data-start="33.034" data-duration="2.850" data-track-index="4" style="z-index:17"><span>It shows the nurse where it did not land.</span></div>
+<div id="c20" class="clip cap" data-start="35.764" data-duration="7.103" data-track-index="4" style="z-index:20"><span>A nurse picks a plan and checks the key points.</span></div>
+<div id="c23" class="clip cap" data-start="42.747" data-duration="5.427" data-track-index="4" style="z-index:23"><span>The echo is caught by code.</span></div>
+<div id="c24" class="clip cap" data-start="48.054" data-duration="6.293" data-track-index="5" style="z-index:24"><span>Wrong answer: one hint, one fresh explanation.</span></div>
+<div id="c25" class="clip cap" data-start="54.227" data-duration="3.539" data-track-index="4" style="z-index:25"><span>In her own words: “Said after re-teaching”.</span></div>
+<div id="c28" class="clip cap" data-start="57.646" data-duration="4.198" data-track-index="4" style="z-index:28"><span>Still wrong on painkillers.</span></div>
+<div id="c29" class="clip cap" data-start="61.724" data-duration="3.890" data-track-index="5" style="z-index:29"><span>It stays red: “Not yet”.</span></div>
+<div id="c32" class="clip cap" data-start="65.494" data-duration="2.886" data-track-index="4" style="z-index:32"><span>One page for the care team.</span></div>
+<div id="c33" class="clip cap" data-start="68.260" data-duration="3.854" data-track-index="5" style="z-index:33"><span>Every point has a level. Her own words are the proof.</span></div>
+<div id="c34" class="clip cap" data-start="71.994" data-duration="4.011" data-track-index="4" style="z-index:34"><span>A prompt for a conversation, never a sign-off.</span></div>
+<div id="c38" class="clip cap" data-start="75.885" data-duration="3.439" data-track-index="4" style="z-index:38"><span>Tested on 180 labelled replies.</span></div>
+<div id="c39" class="clip cap" data-start="79.204" data-duration="6.054" data-track-index="5" style="z-index:39"><span>Dangerous false passes: 0 of 57, for every system.</span></div>
+<div id="c40" class="clip cap" data-start="85.138" data-duration="8.688" data-track-index="4" style="z-index:40"><span>Parrots caught: 30 of 30 vs 2 of 30.</span></div>
+<div id="c41" class="clip cap" data-start="93.705" data-duration="4.876" data-track-index="5" style="z-index:41"><span>Agreement: 97.8% vs 76.7%.</span></div>
+<div id="c42" class="clip cap" data-start="98.462" data-duration="2.840" data-track-index="4" style="z-index:42"><span>Labels written by an AI, not a clinician.</span></div>
+<div id="c44" class="clip cap" data-start="101.182" data-duration="4.691" data-track-index="4" style="z-index:44"><span>Speaks only from the plan. Fixed emergency script.</span></div>
+<div id="c45" class="clip cap" data-start="105.753" data-duration="2.137" data-track-index="5" style="z-index:45"><span>Unsure means “not yet”.</span></div>
+<div id="c46" class="clip cap" data-start="107.770" data-duration="5.777" data-track-index="4" style="z-index:46"><span>Synthetic data only. One grader run, speech not tested on older voices.</span></div>
+<div id="c48" class="clip cap" data-start="113.427" data-duration="1.229" data-track-index="4" style="z-index:48"><span>Say It Back</span></div>
+<div id="c49" class="clip cap" data-start="114.536" data-duration="3.188" data-track-index="5" style="z-index:49"><span>“Yes, I understand” is not proof.</span></div>
+<div id="c50" class="clip cap" data-start="117.605" data-duration="3.347" data-track-index="4" style="z-index:50"><span>Watch a sample session. No microphone needed.</span></div>
+<div id="g6" class="clip tag" data-start="0.000" data-duration="9.144" data-track-index="7">Synthetic data</div>
+<div id="g21" class="clip tag" data-start="35.764" data-duration="7.183" data-track-index="7">Synthetic data</div>
+<div id="g26" class="clip tag" data-start="42.747" data-duration="15.099" data-track-index="7">Recorded session</div>
+<div id="g30" class="clip tag" data-start="57.646" data-duration="8.048" data-track-index="7">Recorded session</div>
+<div id="g35" class="clip tag" data-start="65.494" data-duration="10.591" data-track-index="7">Synthetic data</div>
+<audio id="a-b1" data-start="0.000" data-duration="8.794" data-track-index="10" src="assets/vo/b1.wav" data-volume="1"></audio>
+<audio id="a-b2" data-start="8.944" data-duration="15.277" data-track-index="11" src="assets/vo/b2.wav" data-volume="1"></audio>
+<audio id="a-b3" data-start="24.371" data-duration="11.243" data-track-index="10" src="assets/vo/b3.wav" data-volume="1"></audio>
+<audio id="a-b4a" data-start="35.764" data-duration="6.833" data-track-index="11" src="assets/vo/b4a.wav" data-volume="1"></audio>
+<audio id="a-b4b" data-start="42.747" data-duration="14.749" data-track-index="10" src="assets/vo/b4b.wav" data-volume="1"></audio>
+<audio id="a-b4c" data-start="57.646" data-duration="7.698" data-track-index="11" src="assets/vo/b4c.wav" data-volume="1"></audio>
+<audio id="a-b5" data-start="65.494" data-duration="10.241" data-track-index="10" src="assets/vo/b5.wav" data-volume="1"></audio>
+<audio id="a-b6" data-start="75.885" data-duration="25.147" data-track-index="11" src="assets/vo/b6.wav" data-volume="1"></audio>
+<audio id="a-b7" data-start="101.182" data-duration="12.095" data-track-index="10" src="assets/vo/b7.wav" data-volume="1"></audio>
+<audio id="a-b8" data-start="113.427" data-duration="7.125" data-track-index="11" src="assets/vo/b8.wav" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true});
+tl.from("#m2",{opacity:0,duration:0.2,ease:"power1.out"},5.300);
+tl.from("#c4",{opacity:0,y:10,duration:0.12,ease:"power2.out"},2.482);
+tl.from("#c5",{opacity:0,y:10,duration:0.12,ease:"power2.out"},4.390);
+tl.from("#m7",{opacity:0,duration:0.2,ease:"power1.out"},8.944);
+tl.from("#m8",{opacity:0,duration:0.2,ease:"power1.out"},17.429);
+tl.from("#c9",{opacity:0,y:10,duration:0.12,ease:"power2.out"},8.944);
+tl.from("#c10",{opacity:0,y:10,duration:0.12,ease:"power2.out"},11.909);
+tl.from("#c11",{opacity:0,y:10,duration:0.12,ease:"power2.out"},19.004);
+tl.from("#m12",{opacity:0,duration:0.2,ease:"power1.out"},24.371);
+tl.from("#m13",{opacity:0,duration:0.2,ease:"power1.out"},27.971);
+tl.from("#m14",{opacity:0,duration:0.2,ease:"power1.out"},31.868);
+tl.from("#c15",{opacity:0,y:10,duration:0.12,ease:"power2.out"},24.371);
+tl.from("#c16",{opacity:0,y:10,duration:0.12,ease:"power2.out"},28.675);
+tl.from("#c17",{opacity:0,y:10,duration:0.12,ease:"power2.out"},33.034);
+tl.from("#m18",{opacity:0,duration:0.2,ease:"power1.out"},35.764);
+tl.fromTo("#m18",{y:0},{y:-90,duration:3.34,ease:"none"},35.764);
+tl.from("#m19",{opacity:0,duration:0.2,ease:"power1.out"},38.906);
+tl.fromTo("#m19",{y:0},{y:-380,duration:4.04,ease:"none"},38.906);
+tl.from("#c20",{opacity:0,y:10,duration:0.12,ease:"power2.out"},35.764);
+tl.from("#g21",{opacity:0,duration:0.2},35.764);
+tl.from("#m22",{opacity:0,duration:0.2,ease:"power1.out"},42.747);
+tl.from("#c23",{opacity:0,y:10,duration:0.12,ease:"power2.out"},42.747);
+tl.from("#c24",{opacity:0,y:10,duration:0.12,ease:"power2.out"},48.054);
+tl.from("#c25",{opacity:0,y:10,duration:0.12,ease:"power2.out"},54.227);
+tl.from("#g26",{opacity:0,duration:0.2},42.747);
+tl.from("#m27",{opacity:0,duration:0.2,ease:"power1.out"},57.646);
+tl.from("#c28",{opacity:0,y:10,duration:0.12,ease:"power2.out"},57.646);
+tl.from("#c29",{opacity:0,y:10,duration:0.12,ease:"power2.out"},61.724);
+tl.from("#g30",{opacity:0,duration:0.2},57.646);
+tl.from("#m31",{opacity:0,duration:0.2,ease:"power1.out"},65.494);
+tl.from("#c32",{opacity:0,y:10,duration:0.12,ease:"power2.out"},65.494);
+tl.from("#c33",{opacity:0,y:10,duration:0.12,ease:"power2.out"},68.260);
+tl.from("#c34",{opacity:0,y:10,duration:0.12,ease:"power2.out"},71.994);
+tl.from("#g35",{opacity:0,duration:0.2},65.494);
+tl.from("#m36",{opacity:0,duration:0.2,ease:"power1.out"},75.885);
+tl.from("#m37",{opacity:0,duration:0.2,ease:"power1.out"},91.085);
+tl.from("#c38",{opacity:0,y:10,duration:0.12,ease:"power2.out"},75.885);
+tl.from("#c39",{opacity:0,y:10,duration:0.12,ease:"power2.out"},79.204);
+tl.from("#c40",{opacity:0,y:10,duration:0.12,ease:"power2.out"},85.138);
+tl.from("#c41",{opacity:0,y:10,duration:0.12,ease:"power2.out"},93.705);
+tl.from("#c42",{opacity:0,y:10,duration:0.12,ease:"power2.out"},98.462);
+tl.from("#m43",{opacity:0,duration:0.2,ease:"power1.out"},101.182);
+tl.from("#c44",{opacity:0,y:10,duration:0.12,ease:"power2.out"},101.182);
+tl.from("#c45",{opacity:0,y:10,duration:0.12,ease:"power2.out"},105.753);
+tl.from("#c46",{opacity:0,y:10,duration:0.12,ease:"power2.out"},107.770);
+tl.from("#m47",{opacity:0,duration:0.2,ease:"power1.out"},113.427);
+tl.from("#c48",{opacity:0,y:10,duration:0.12,ease:"power2.out"},113.427);
+tl.from("#c49",{opacity:0,y:10,duration:0.12,ease:"power2.out"},114.536);
+tl.from("#c50",{opacity:0,y:10,duration:0.12,ease:"power2.out"},117.605);
+window.__timelines["main"] = tl;
+</script></body></html>

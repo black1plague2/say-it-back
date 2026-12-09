@@ -79,10 +79,31 @@ export interface EvalRow {
   reply: string; critical: boolean; verdict: string; parrot: boolean; reason: string;
   ours_pass: boolean; grader_only_pass: boolean; baseline_pass: boolean;
 }
+export interface HardRow {
+  id: string; plan: string; point: string; kind: "paraphrased_echo" | "tricky"; label: EvalLabel; should_pass: boolean;
+  reply: string; made_by: string; reasoning: string; verdict: string;
+  ours_pass: boolean; grader_only_pass: boolean; baseline_pass: boolean;
+}
+export interface HardSystem {
+  paraphrased_echo_caught: { n: number; caught: number };
+  tricky_right: { n: number; right: number };
+  false_passes: number;
+}
+export interface HardSet {
+  run_at: string; method: string; errors: number;
+  summary: Record<EvalSystem, HardSystem>;
+  rows: HardRow[];
+}
+export interface RunToRun {
+  n: number; verdict_flips: number; pass_flips: number;
+  flipped: { id: string; label: string; reply: string; run1: string; run2: string }[];
+}
 export interface EvalData {
   model: string; run_at: string; seconds: number; question: string; method: string; errors: number;
   summary: { en: EvalSummary; hi: EvalSummary; all: EvalSummary };
   rows: EvalRow[];
+  hard_set?: HardSet;
+  run_to_run?: RunToRun;
   parrot_rule: {
     version: number; revised: string; why: string;
     v1_on_frozen_set: { accuracy: number; kappa: number; correct_answers_passed: EvalCount & { n: number }; parrot_caught: { n: number; caught: number } };

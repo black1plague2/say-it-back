@@ -13,8 +13,10 @@ HOUR = 3600
 EXTRACT_PER_HOUR = 10
 SESSIONS_PER_HOUR = 20
 DEFAULT_MAX_CALLS = 1500
+DAY = 24 * HOUR
+DEFAULT_MAX_CALLS_PER_DAY = 4000
 
-BUSY_MESSAGE = "The live demo is resting for a bit. The sample session and the evaluation still work."
+BUSY_MESSAGE = "The live app is resting for a bit. The sample session and the evaluation still work."
 
 CSP = ("default-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; "
        "font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; "
@@ -58,11 +60,15 @@ class RateLimiter:
             self._hits.clear()
 
 
-def _env_cap() -> int:
+def _env_cap(name: str = "MAX_MODEL_CALLS_PER_HOUR", default: int = DEFAULT_MAX_CALLS) -> int:
     try:
-        return int(os.environ.get("MAX_MODEL_CALLS_PER_HOUR", DEFAULT_MAX_CALLS))
+        return int(os.environ.get(name, default))
     except ValueError:
-        return DEFAULT_MAX_CALLS
+        return default
+
+
+def _env_daily_cap() -> int:
+    return _env_cap("MAX_MODEL_CALLS_PER_DAY", DEFAULT_MAX_CALLS_PER_DAY)
 
 
 class CircuitBreaker:
@@ -103,7 +109,23 @@ class CircuitBreaker:
             self._calls.clear()
 
 
-breaker = CircuitBreaker()
+breaker = CircuitBreaker()  # rolling hour
+daily_breaker = CircuitBreaker(cap=_env_daily_cap(), window=DAY)  # rolling 24 h: bounds the worst-case daily spend
+_record_lock = threading.Lock()
+
+
+def model_busy() -> bool:
+    return breaker.open or daily_breaker.open
+
+
+def record_model_call():
+    """Call once before each model call. Counts it against the hourly and the daily cap, or raises ModelBusy
+    (and counts nothing) if either is used up."""
+    with _record_lock:
+        if model_busy():
+            raise ModelBusy()
+        breaker.record()
+        daily_breaker.record()
 extract_limit = RateLimiter(EXTRACT_PER_HOUR, HOUR)
 session_limit = RateLimiter(SESSIONS_PER_HOUR, HOUR)
 
@@ -112,6 +134,8 @@ def reset():
     """Empty every limiter and the breaker, and re-read the cap from the environment (used by tests)."""
     breaker.cap = _env_cap()
     breaker.clear()
+    daily_breaker.cap = _env_daily_cap()
+    daily_breaker.clear()
     extract_limit.clear()
     session_limit.clear()
 
@@ -132,14 +156,14 @@ def _too_many(what: str):
 
 
 def limit_extract(request: Request):
-    if breaker.open:
+    if model_busy():
         raise HTTPException(503, BUSY_MESSAGE)
     if not extract_limit.allow(client_ip(request)):
         raise _too_many("plan reads")
 
 
 def limit_session_create(request: Request):
-    if breaker.open:
+    if model_busy():
         raise HTTPException(503, BUSY_MESSAGE)
     if not session_limit.allow(client_ip(request)):
         raise _too_many("new sessions")
@@ -147,5 +171,5 @@ def limit_session_create(request: Request):
 
 def require_model():
     """Dependency for endpoints that call the model: a friendly 503 while the breaker is open."""
-    if breaker.open:
+    if model_busy():
         raise HTTPException(503, BUSY_MESSAGE)

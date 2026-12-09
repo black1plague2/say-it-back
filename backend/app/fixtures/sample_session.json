@@ -3,7 +3,7 @@
   "plan_title": "Blood thinner after a clot",
   "model": "gemini-3.5-flash",
   "recorded": "2026-12-09",
-  "note": "Real session loop and real model. Patient replies were written by hand (scripted). SYNTHETIC - NOT REAL PATIENT DATA.",
+  "note": "Real session loop and real model. Patient replies were scripted in advance. SYNTHETIC - NOT REAL PATIENT DATA.",
   "points": [
     {
       "title": "Apixaban: missed dose",

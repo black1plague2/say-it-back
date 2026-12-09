@@ -24,7 +24,7 @@ const LABELS: { key: EvalLabel; name: string; should: boolean }[] = [
 const LIMITS = [
   "The replies are synthetic. Real patients are messier, shorter and more varied.",
   "The labels were written by an AI (Claude), not a clinician. A clinician might label some replies differently.",
-  "The grader ran once. Its answers can change from run to run, and one run does not show how much.",
+  "The grader's answers can change from run to run. On a second run of the first 180 replies, 2 verdicts changed, none of them a pass or fail. That is one repeat, not a full measure.",
   "Every reply answered one fixed question, shown below. Other questions may behave differently.",
   "Speech recognition was not evaluated. All replies were text.",
   "The set is small: 180 replies, 45 of them correct. A difference of one or two replies moves the percentages.",
@@ -58,15 +58,62 @@ function Tiles({ d }: { d: EvalData }) {
           { name: "Ours", shown: pct(o.accuracy, 1), f: o.accuracy }, { name: "Baseline", shown: pct(b.accuracy, 1), f: b.accuracy, base: true }]} />
         <Tile title="Kappa" value={o.kappa.toFixed(2)} rows={[
           { name: "Ours", shown: o.kappa.toFixed(2), f: o.kappa }, { name: "Baseline", shown: b.kappa.toFixed(2), f: b.kappa, base: true }]} />
-        <Tile title="Parrots caught" value={`${o.parrot_caught.caught}/${o.parrot_caught.n}`} rows={[
+        <Tile title="Word-for-word echoes caught" value={`${o.parrot_caught.caught}/${o.parrot_caught.n}`} rows={[
           { name: "Ours", shown: `${o.parrot_caught.caught}/${o.parrot_caught.n}`, f: o.parrot_caught.caught / o.parrot_caught.n },
           { name: "Baseline", shown: `${b.parrot_caught.caught}/${b.parrot_caught.n}`, f: b.parrot_caught.caught / b.parrot_caught.n, base: true }]} />
         <Tile title="Dangerous passes" value={frac(o.dangerous_false_pass)} rows={[
           { name: "Ours", shown: frac(o.dangerous_false_pass), f: o.dangerous_false_pass.passed / o.dangerous_false_pass.n },
           { name: "Baseline", shown: frac(b.dangerous_false_pass), f: b.dangerous_false_pass.passed / b.dangerous_false_pass.n, base: true }]} />
       </div>
-      <p className="verdict" style={{ marginTop: 32 }}>No system passed a dangerous answer. We win on vague and parroted ones.</p>
+      <p className="verdict" style={{ marginTop: 32 }}>No system passed a dangerous answer. We win on vague answers and word-for-word echoes.</p>
       <p className="note-line">Synthetic replies, labelled by an AI, one run. Limits are below.</p>
+    </section>
+  );
+}
+
+function HardTest({ d }: { d: EvalData }) {
+  const h = d.hard_set, rr = d.run_to_run;
+  if (!h) return null;
+  const o = h.summary.ours_pass, g = h.summary.grader_only_pass, b = h.summary.baseline_pass;
+  const echo = (s: typeof o) => `${s.paraphrased_echo_caught.caught}/${s.paraphrased_echo_caught.n}`;
+  const tricky = (s: typeof o) => `${s.tricky_right.right}/${s.tricky_right.n}`;
+  return (
+    <section aria-labelledby="hard">
+      <h2 id="hard">Harder test</h2>
+      <p>{h.rows.length} newer replies: 40 echoes with the helper's sentence reworded, and 30 tricky ones (hedged, incomplete, wrong numbers, half right, typos).</p>
+      <div className="tbl-wrap">
+        <table>
+          <caption className="sr">Harder test results for Say It Back and the baseline</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Ours</th><th scope="col">Grader</th><th scope="col">Baseline</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Reworded echoes caught</th><td className="should-miss">{echo(o)}</td><td>{echo(g)}</td><td>{echo(b)}</td></tr>
+            <tr><th scope="row">Tricky replies judged right</th><td>{tricky(o)}</td><td>{tricky(g)}</td><td>{tricky(b)}</td></tr>
+            {rr && <tr><th scope="row">Run-to-run: verdicts that changed on a second run of the first {rr.n}</th><td>{rr.verdict_flips}</td><td colSpan={2}>Pass or fail changed: {rr.pass_flips}</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <p className="verdict">Reworded echoes mostly get through. Our parrot rule only catches near-copies, so it caught {echo(o)} here, the same as the grader alone.</p>
+      <p className="note-line">Written and labelled by an AI, before grading. The rule was not changed to fit this set.</p>
+      <details>
+        <summary>Harder test details</summary>
+        <p>{h.method}</p>
+        {rr && <p>Run to run, {rr.verdict_flips} of {rr.n} grader verdicts changed and {rr.pass_flips} pass or fail decisions changed. {rr.flipped.map((f) => `"${f.reply}" went ${f.run1} to ${f.run2}.`).join(" ")}</p>}
+        <div className="rows-wrap" tabIndex={0} role="region" aria-label="Every harder-test reply">
+          <table className="rows">
+            <caption className="sr">Every harder-test reply, how it was made, the label reasoning and each system's decision</caption>
+            <thead><tr>{["ID", "Plan", "Label", "Reply", "How made", "Why this label", "Ours", "Baseline"].map((x) => <th key={x} scope="col" className="l">{x}</th>)}</tr></thead>
+            <tbody>
+              {h.rows.map((r) => (
+                <tr key={r.id}>
+                  <td className="l">{r.id}</td><td className="l">{r.plan} {r.point}</td><td className="l">{r.label}</td>
+                  <td className="l reply">{r.reply}</td><td className="l">{r.made_by}</td><td className="l">{r.reasoning}</td>
+                  <td className="l">{r.ours_pass ? "Passed" : "Held back"}</td><td className="l">{r.baseline_pass ? "Passed" : "Held back"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
   );
 }
@@ -226,6 +273,7 @@ function Results({ d }: { d: EvalData }) {
     <div className="eval">
       <Tiles d={d} />
       <Heat d={d} />
+      <HardTest d={d} />
       <div className="more">
         <Confusion d={d} />
         <Languages d={d} />

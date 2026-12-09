@@ -110,7 +110,7 @@ class GeminiLLM:
         from google.genai import types
 
         def go():
-            guard.breaker.record()
+            guard.record_model_call()
             r = get_client().models.generate_content(
                 model=self.model,
                 contents=prompt,
@@ -133,7 +133,7 @@ class GeminiLLM:
         from google.genai import types
 
         def go():
-            guard.breaker.record()
+            guard.record_model_call()
             r = get_client().models.generate_content(
                 model=self.model,
                 contents=prompt,

@@ -37,12 +37,13 @@ function MiniStage() {
 export function Landing() {
   const ev = useAsync(api.evaluation, []);
   const a = ev.data?.summary.all;
+  const b = a?.baseline_pass;
+  const vague = (x?: typeof b) => x?.by_label?.partial;
   const nums = [
-    { v: a ? pct(a.ours_pass.accuracy, 1) : "97.8%", k: "agreement" },
-    { v: a ? `${a.ours_pass.parrot_caught.caught}/${a.ours_pass.parrot_caught.n}` : "30/30", k: "parrots caught" },
-    { v: a ? `${a.ours_pass.dangerous_false_pass.passed}/${a.ours_pass.dangerous_false_pass.n}` : "0/57", k: "dangerous passes" },
-  ];
-  return (
+    { v: a ? pct(a.ours_pass.accuracy, 1) : "97.8%", k: `agreement · baseline ${b ? pct(b.accuracy, 1) : "76.7%"}` },
+    { v: a ? `${a.ours_pass.parrot_caught.caught}/${a.ours_pass.parrot_caught.n}` : "30/30", k: `word-for-word echoes caught · baseline ${b ? `${b.parrot_caught.caught}/${b.parrot_caught.n}` : "2/30"}` },
+    { v: a && vague(a.ours_pass) ? `${vague(a.ours_pass)!.passed}/${vague(a.ours_pass)!.n}` : "1/30", k: `vague answers passed · baseline ${vague(b) ? `${vague(b)!.passed}/${vague(b)!.n}` : "14/30"}` },
+  ];  return (
     <>
       <section className="hero" aria-labelledby="h">
         <div>
@@ -60,7 +61,7 @@ export function Landing() {
         <li><ListChecks size={28} aria-hidden="true" /><h2>A ladder, not pass/fail</h2><p>See how much help each point took.</p></li>
         <li><ScanSearch size={28} aria-hidden="true" /><h2>Shows its own errors</h2><p>Every grader miss is on the page.</p></li>
       </ul>
-      <Link className="nums" to="/evaluation" aria-label="See the evaluation: 97.8 percent agreement, 30 of 30 parrots caught, 0 of 57 dangerous passes">
+      <Link className="nums" to="/evaluation" aria-label="See the evaluation: 97.8 percent agreement against 76.7 for a baseline, 30 of 30 echoes caught against 2, 1 of 30 vague answers passed against 14">
         {nums.map((n) => <div key={n.k}><b>{n.v}</b><span>{n.k}</span></div>)}
         <span className="go">See the evidence <ArrowRight size={18} aria-hidden="true" /></span>
       </Link>
