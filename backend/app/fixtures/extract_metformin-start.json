@@ -1,0 +1,46 @@
+{
+  "points": [
+    {
+      "title": "Metformin: missed dose",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "If you miss a dose of metformin, skip it and take your next dose at the usual time without doubling up.",
+      "source_line": "If you miss a dose, skip it and take the next dose at your usual time. Do not double up.",
+      "id": "p1"
+    },
+    {
+      "title": "Metformin: take with food",
+      "kind": "medicine",
+      "critical": false,
+      "patient_should_know": "You should always take metformin with food to help prevent an upset stomach.",
+      "source_line": "Always take metformin with food. This helps prevent an upset stomach.",
+      "id": "p2"
+    },
+    {
+      "title": "Emergency symptoms",
+      "kind": "red_flag",
+      "critical": true,
+      "patient_should_know": "Call 911 immediately if you experience fast breathing with unusual sleepiness, severe stomach pain with weakness, or if you pass out.",
+      "source_line": "Call 911 right away if you have fast breathing with unusual sleepiness, severe stomach pain with weakness, or you pass out.",
+      "id": "p3"
+    },
+    {
+      "title": "Metformin: scans or surgery",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "Inform your doctor before any scan with dye or surgery because you may need to temporarily stop taking metformin.",
+      "source_line": "Tell your doctor before any scan that uses dye, or if you are going to have surgery. You may need to pause metformin.",
+      "id": "p4"
+    },
+    {
+      "title": "Follow-up appointment",
+      "kind": "follow_up",
+      "critical": false,
+      "patient_should_know": "You have a blood test and visit scheduled for February 18 at 8:30 am, and you must not eat before the test.",
+      "source_line": "Blood test and visit on 18 February at 8:30 am. Do not eat before the blood test.",
+      "id": "p5"
+    }
+  ],
+  "dropped": [],
+  "warnings": []
+}

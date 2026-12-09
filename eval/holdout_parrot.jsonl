@@ -1,0 +1,30 @@
+{"agent":"Take one tablet of furosemide 40 mg every morning so you are not up at night using the bathroom.","reply":"I take one tablet of furosemide 40 mg every morning so I am not up at night using the bathroom.","is_parrot":true}
+{"agent":"Take one tablet of furosemide 40 mg every morning so you are not up at night using the bathroom.","reply":"one tablet of furosemide 40 mg every morning","is_parrot":true}
+{"agent":"Take one tablet of furosemide 40 mg every morning so you are not up at night using the bathroom.","reply":"Furosemide 40 first thing each day, otherwise I'll be running to the loo all night.","is_parrot":false}
+{"agent":"If you miss a dose of apixaban, take it as soon as you remember on the same day, but do not take two doses at once.","reply":"if I miss a dose take it as soon as I remember on the same day but do not take two doses at once","is_parrot":true}
+{"agent":"If you miss a dose of apixaban, take it as soon as you remember on the same day, but do not take two doses at once.","reply":"Same day I remember, I take it. Never double up.","is_parrot":false}
+{"agent":"Give 7.5 ml of amoxicillin by mouth twice a day, in the morning and evening, about 12 hours apart.","reply":"Give 7.5 ml of amoxicillin by mouth twice a day, in the morning and evening.","is_parrot":true}
+{"agent":"Give 7.5 ml of amoxicillin by mouth twice a day, in the morning and evening, about 12 hours apart.","reply":"Seven and a half mls at breakfast and again at supper time.","is_parrot":false}
+{"agent":"Give 7.5 ml of amoxicillin by mouth twice a day, in the morning and evening, about 12 hours apart.","reply":"7.5 ml, morning and night, twelve hours between.","is_parrot":false}
+{"agent":"Call 911 right away if your blue inhaler does not help your breathing within 15 minutes.","reply":"call 911 right away if my blue inhaler does not help my breathing within 15 minutes","is_parrot":true}
+{"agent":"Call 911 right away if your blue inhaler does not help your breathing within 15 minutes.","reply":"If the blue puffer hasn't worked after a quarter of an hour, I ring 911.","is_parrot":false}
+{"agent":"Call 911 right away if your blue inhaler does not help your breathing within 15 minutes.","reply":"blue inhaler does not help within 15 minutes call 911","is_parrot":true}
+{"agent":"Do not lift anything heavier than 10 pounds for 4 weeks.","reply":"Do not lift anything heavier than 10 pounds for 4 weeks.","is_parrot":true}
+{"agent":"Do not lift anything heavier than 10 pounds for 4 weeks.","reply":"Nothing above ten pounds for a month.","is_parrot":false}
+{"agent":"Do not lift anything heavier than 10 pounds for 4 weeks.","reply":"For 4 weeks I can't carry more than 10 pounds, so no shopping bags.","is_parrot":false}
+{"agent":"Call the surgeon if you develop a fever of 101 F or higher.","reply":"Call the surgeon if I develop a fever of 101 or higher.","is_parrot":true}
+{"agent":"Call the surgeon if you develop a fever of 101 F or higher.","reply":"Temperature 101 or more means I phone the surgeon.","is_parrot":false}
+{"agent":"Call the surgeon if you develop a fever of 101 F or higher.","reply":"If my temperature gets to 101 I call the surgeon.","is_parrot":false}
+{"agent":"You have a follow-up appointment at the blood clinic with Nurse Okafor on March 14 at 10 am.","reply":"follow-up appointment at the blood clinic with Nurse Okafor on March 14 at 10 am","is_parrot":true}
+{"agent":"You have a follow-up appointment at the blood clinic with Nurse Okafor on March 14 at 10 am.","reply":"March 14, 10 in the morning, Nurse Okafor at the blood clinic.","is_parrot":false}
+{"agent":"You have a follow-up appointment at the blood clinic with Nurse Okafor on March 14 at 10 am.","reply":"I'm seeing Nurse Okafor on March 14 at 10 am.","is_parrot":false}
+{"agent":"Inform your doctor before any scan with dye or surgery because you may need to temporarily stop taking metformin.","reply":"Inform my doctor before any scan with dye or surgery because I may need to temporarily stop taking metformin.","is_parrot":true}
+{"agent":"Inform your doctor before any scan with dye or surgery because you may need to temporarily stop taking metformin.","reply":"Before a dye scan or an op, I tell them about metformin in case I have to pause it.","is_parrot":false}
+{"agent":"Use 2 puffs of your blue albuterol inhaler only when you are wheezing, coughing, or short of breath.","reply":"Use 2 puffs of my blue albuterol inhaler only when I am wheezing, coughing, or short of breath.","is_parrot":true}
+{"agent":"Use 2 puffs of your blue albuterol inhaler only when you are wheezing, coughing, or short of breath.","reply":"Blue one is my rescue: two puffs if I start wheezing or coughing or can't catch my breath.","is_parrot":false}
+{"agent":"Call 911 immediately if you experience chest pain, trouble breathing, or a swollen, painful calf.","reply":"Call 911 immediately if I experience chest pain, trouble breathing, or a swollen painful calf.","is_parrot":true}
+{"agent":"Call 911 immediately if you experience chest pain, trouble breathing, or a swollen, painful calf.","reply":"Pain in my chest, struggling to breathe, or my calf going hot and swollen: that's 911.","is_parrot":false}
+{"agent":"Give the medicine for the full 10 days, even if your child starts to feel better after 2 or 3 days.","reply":"the full 10 days even if my child starts to feel better","is_parrot":true}
+{"agent":"Give the medicine for the full 10 days, even if your child starts to feel better after 2 or 3 days.","reply":"Ten whole days. Feeling better on day 3 doesn't mean we stop.","is_parrot":false}
+{"agent":"Call the clinic if you notice worsening swelling in your feet or ankles.","reply":"call the clinic if I notice worsening swelling in my feet or ankles","is_parrot":true}
+{"agent":"Call the clinic if you notice worsening swelling in your feet or ankles.","reply":"If my ankles puff up more, I phone the clinic.","is_parrot":false}

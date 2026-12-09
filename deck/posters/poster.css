@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Noto+Sans:wght@400;500&display=swap");
+:root{--bg:#FFFFFF;--surface:#F4F6FA;--ink:#0F172A;--soft:#475569;--line:#E2E8F0;--stage:#0B1220;--stage-ink:#F8FAFC;--stage-soft:#94A3B8;--pulse:#FF6A3D;--primary:#D9431A;--g1:#059669;--g2:#D97706;--g3:#2563EB;--g4:#E11D48}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+body{font-family:"Noto Sans",system-ui,sans-serif;font-weight:400;color:var(--ink);position:relative}
+body.dark{background:var(--stage);color:var(--stage-ink)}
+h1,h2,h3,.fig{font-family:"Figtree",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.02}
+.kicker{position:absolute;left:96px;top:64px;font-family:"Figtree",sans-serif;font-weight:700;font-size:28px;letter-spacing:.06em;text-transform:uppercase;color:var(--primary)}
+.dark .kicker{color:var(--pulse)}
+.foot{position:absolute;left:96px;right:96px;bottom:40px;display:flex;justify-content:space-between;font-size:28px;color:var(--soft)}
+.dark .foot{color:var(--stage-soft)}
+.brand{display:flex;align-items:center;gap:14px;font-family:"Figtree",sans-serif;font-weight:700}
+.brand i{width:28px;height:28px;border-radius:50%;background:var(--pulse);display:inline-block}
+/* flat orb: solid disc plus thin rings, sized by font-size */
+.orb{position:absolute;width:1em;height:1em;border-radius:50%;background:var(--pulse)}
+.orb:before,.orb:after{content:"";position:absolute;border-radius:50%;border:3px solid var(--pulse)}
+.orb:before{inset:-.2em;opacity:.55}
+.orb:after{inset:-.42em;opacity:.28}
+.hl{background:#4A2A26;color:var(--stage-ink);padding:.04em .3em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.light{background:#FFE4DB;color:var(--ink)}
+.tag{display:inline-block;border:2px dashed var(--stage-soft);color:var(--stage-soft);font-family:"Figtree",sans-serif;font-weight:700;font-size:28px;letter-spacing:.06em;padding:6px 18px;border-radius:8px;text-transform:uppercase}
+.light .tag,.tag.l{border-color:var(--soft);color:var(--soft)}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:6px 20px;font-family:"Figtree",sans-serif;font-weight:700;font-size:28px}
+.glyph{width:1em;height:1em;flex:none}
+.card{background:var(--surface);border-radius:28px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.08)}

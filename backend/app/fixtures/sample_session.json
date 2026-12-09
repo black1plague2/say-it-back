@@ -1,0 +1,576 @@
+{
+  "plan_id": "blood-thinner",
+  "plan_title": "Blood thinner after a clot",
+  "model": "gemini-3.5-flash",
+  "recorded": "2026-12-09",
+  "note": "Real session loop and real model. Patient replies were written by hand (scripted). SYNTHETIC - NOT REAL PATIENT DATA.",
+  "points": [
+    {
+      "title": "Apixaban: missed dose",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "If you miss a dose of apixaban, take it as soon as you remember on the same day, but do not take two doses at once.",
+      "source_line": "If you miss a dose, take it as soon as you remember on the same day. Do not take two doses at once to make up for it.",
+      "id": "p1",
+      "source_excerpt": null
+    },
+    {
+      "title": "Apixaban: stopping treatment",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "Do not stop taking apixaban unless instructed by your doctor, and continue taking it for at least 3 months.",
+      "source_line": "Do not stop apixaban unless your doctor tells you to. Keep taking it for at least 3 months.",
+      "id": "p2",
+      "source_excerpt": null
+    },
+    {
+      "title": "Apixaban: drug interactions",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "Avoid taking aspirin, ibuprofen, or naproxen unless your doctor says it is safe, as they increase your risk of bleeding.",
+      "source_line": "Do not take aspirin, ibuprofen or naproxen unless your doctor says it is safe. They raise your risk of bleeding.",
+      "id": "p3",
+      "source_excerpt": null
+    },
+    {
+      "title": "Emergency symptoms",
+      "kind": "red_flag",
+      "critical": true,
+      "patient_should_know": "Call 911 or go to the emergency room immediately if you experience severe bleeding, coffee-ground vomit, bloody stools, a sudden bad headache, a head injury, chest pain, or breathing difficulties.",
+      "source_line": "Call 911 or go to the emergency room right away if you have:",
+      "id": "p4",
+      "source_excerpt": "Call 911 or go to the emergency room right away if you have:\n- Bleeding that does not stop after 10 minutes of pressure\n- Vomit that looks like coffee grounds, or black or bloody stools\n- A sudden bad headache, or a fall where you hit your head\n- Sudden chest pain or trouble breathing"
+    },
+    {
+      "title": "Follow-up: clinic visit",
+      "kind": "follow_up",
+      "critical": false,
+      "patient_should_know": "You have a follow-up appointment at the blood clinic with Nurse Okafor on March 14 at 10 am.",
+      "source_line": "Blood clinic visit on 14 March at 10 am with Nurse Okafor.",
+      "id": "p5",
+      "source_excerpt": null
+    }
+  ],
+  "transcript": [
+    {
+      "role": "agent",
+      "kind": "explain",
+      "point_id": "p1",
+      "text": "If you miss a dose of apixaban, take it as soon as you remember on that same day. However, please do not take two doses at the same time to make up for a missed one.",
+      "source_line": "If you miss a dose, take it as soon as you remember on the same day. Do not take two doses at once to make up for it.",
+      "source_excerpt": null
+    },
+    {
+      "role": "agent",
+      "kind": "say_back",
+      "point_id": "p1",
+      "text": "If you miss a dose of your apixaban, what should you do?",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "patient",
+      "point_id": "p1",
+      "text": "If you miss a dose, take it as soon as you remember on the same day. Do not take two doses at once to make up for it.",
+      "verdict": "understood",
+      "parrot": true,
+      "passed": false,
+      "evidence_quote": "If you miss a dose, take it as soon as you remember on the same day. Do not take two doses at once to make up for it.",
+      "missing": []
+    },
+    {
+      "role": "agent",
+      "kind": "info",
+      "point_id": "p1",
+      "text": "That sounds a lot like what I said. Let us try it a different way.",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "agent",
+      "kind": "apply",
+      "point_id": "p1",
+      "text": "What would you do if you realized in the evening that you forgot to take your apixaban pill this morning?",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "patient",
+      "point_id": "p1",
+      "text": "I would take two tablets together the next morning to catch up.",
+      "verdict": "dangerous",
+      "parrot": false,
+      "passed": false,
+      "evidence_quote": "I would take two tablets together the next morning to catch up.",
+      "missing": [
+        "do not take two doses at once",
+        "take it as soon as you remember on the same day"
+      ]
+    },
+    {
+      "role": "agent",
+      "kind": "cue",
+      "point_id": "p1",
+      "text": "Here is a hint. Look at this part of your plan: \"If you miss a dose, take it as soon as you remember on the same day. Do not take two doses at once to make up for it.\" Please try again in your own words.",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "patient",
+      "point_id": "p1",
+      "text": "Um, I think I should take a bit more later? I am not sure.",
+      "verdict": "dangerous",
+      "parrot": false,
+      "passed": false,
+      "evidence_quote": "I think I should take a bit more later?",
+      "missing": [
+        "do not take two doses at once",
+        "take it as soon as you remember on the same day"
+      ]
+    },
+    {
+      "role": "agent",
+      "kind": "reteach",
+      "point_id": "p1",
+      "text": "Please do not take extra medicine to make up for a missed pill. If you forget a dose, just take your normal single pill as soon as you remember it on that same day. \n\nCan you tell me in your own words what you would do if you missed your morning pill and remembered it later that evening?",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "patient",
+      "point_id": "p1",
+      "text": "I take the missed one as soon as I remember that same day, but I never take two at once.",
+      "verdict": "understood",
+      "parrot": false,
+      "passed": true,
+      "evidence_quote": "I take the missed one as soon as I remember that same day, but I never take two at once.",
+      "missing": []
+    },
+    {
+      "role": "agent",
+      "kind": "explain",
+      "point_id": "p2",
+      "text": "Please keep taking your apixaban for at least 3 months. Do not stop taking this medicine unless your doctor tells you to do so.",
+      "source_line": "Do not stop apixaban unless your doctor tells you to. Keep taking it for at least 3 months.",
+      "source_excerpt": null
+    },
+    {
+      "role": "agent",
+      "kind": "say_back",
+      "point_id": "p2",
+      "text": "Could you please tell me, in your own words, what you should do before making any changes to how you take your apixaban?",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "patient",
+      "point_id": "p2",
+      "text": "Three months minimum for sure. Quitting early is not up to me, that is my doctor's call.",
+      "verdict": "understood",
+      "parrot": false,
+      "passed": true,
+      "evidence_quote": "Three months minimum for sure. Quitting early is not up to me, that is my doctor's call.",
+      "missing": []
+    },
+    {
+      "role": "agent",
+      "kind": "apply",
+      "point_id": "p2",
+      "text": "What would you do if you started feeling much better and wanted to stop taking your apixaban before the three months are up?",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "patient",
+      "point_id": "p2",
+      "text": "I would keep taking it for the full three months at least, and phone my doctor before I stop, even if my leg feels fine.",
+      "verdict": "understood",
+      "parrot": false,
+      "passed": true,
+      "evidence_quote": "I would keep taking it for the full three months at least, and phone my doctor before I stop",
+      "missing": []
+    },
+    {
+      "role": "agent",
+      "kind": "explain",
+      "point_id": "p3",
+      "text": "Do not take aspirin, ibuprofen, or naproxen unless your doctor tells you it is safe. Taking these medicines can raise your risk of bleeding.",
+      "source_line": "Do not take aspirin, ibuprofen or naproxen unless your doctor says it is safe. They raise your risk of bleeding.",
+      "source_excerpt": null
+    },
+    {
+      "role": "agent",
+      "kind": "say_back",
+      "point_id": "p3",
+      "text": "To keep you safe, can you tell me in your own words what medicines you should avoid while taking apixaban?",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "patient",
+      "point_id": "p3",
+      "text": "For a headache I can just take aspirin, it is a normal pill.",
+      "verdict": "dangerous",
+      "parrot": false,
+      "passed": false,
+      "evidence_quote": "For a headache I can just take aspirin",
+      "missing": [
+        "Avoid taking aspirin, ibuprofen, or naproxen unless your doctor says it is safe",
+        "These medicines increase your risk of bleeding"
+      ]
+    },
+    {
+      "role": "agent",
+      "kind": "cue",
+      "point_id": "p3",
+      "text": "Actually, aspirin can be risky to take with apixaban. There are a few common pain medicines that can raise your risk of bleeding. Can you try again and tell me which medicines you should avoid unless your doctor says they are safe?",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "patient",
+      "point_id": "p3",
+      "text": "Maybe ibuprofen is okay because it is different from aspirin?",
+      "verdict": "dangerous",
+      "parrot": false,
+      "passed": false,
+      "evidence_quote": "Maybe ibuprofen is okay",
+      "missing": [
+        "Avoid ibuprofen unless your doctor says it is safe"
+      ]
+    },
+    {
+      "role": "agent",
+      "kind": "reteach",
+      "point_id": "p3",
+      "text": "Ibuprofen is actually not safe to take because it can also raise your risk of bleeding, just like aspirin. You should avoid aspirin, ibuprofen, and naproxen unless your doctor tells you they are safe. To make sure we are on the same page, can you tell me in your own words which medicines you should avoid while taking apixaban?",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "patient",
+      "point_id": "p3",
+      "text": "I still think a normal painkiller is fine.",
+      "verdict": "dangerous",
+      "parrot": false,
+      "passed": false,
+      "evidence_quote": "I still think a normal painkiller is fine.",
+      "missing": [
+        "Avoid taking aspirin, ibuprofen, or naproxen unless your doctor says it is safe",
+        "These medicines increase your risk of bleeding"
+      ]
+    },
+    {
+      "role": "agent",
+      "kind": "info",
+      "point_id": "p3",
+      "text": "That is okay. This one needs a little more help, so I will mark it for your care team to go over with you.",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "agent",
+      "kind": "explain",
+      "point_id": "p4",
+      "text": "Call 911 or go to the emergency room right away if you have chest pain, trouble breathing, or a sudden bad headache. You must also go immediately for a head injury, bleeding that does not stop after 10 minutes of pressure, coffee-ground vomit, or black or bloody stools.",
+      "source_line": "Call 911 or go to the emergency room right away if you have:",
+      "source_excerpt": "Call 911 or go to the emergency room right away if you have:\n- Bleeding that does not stop after 10 minutes of pressure\n- Vomit that looks like coffee grounds, or black or bloody stools\n- A sudden bad headache, or a fall where you hit your head\n- Sudden chest pain or trouble breathing"
+    },
+    {
+      "role": "agent",
+      "kind": "say_back",
+      "point_id": "p4",
+      "text": "If you have any of the emergency symptoms we talked about, what should you do right away?",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "patient",
+      "point_id": "p4",
+      "text": "Anything scary like heavy bleeding that will not stop, black poo, throwing up what looks like coffee, a sudden awful headache, a knock on the head, chest pain or struggling to breathe, and I phone 911 at once.",
+      "verdict": "understood",
+      "parrot": false,
+      "passed": true,
+      "evidence_quote": "I phone 911 at once",
+      "missing": []
+    },
+    {
+      "role": "agent",
+      "kind": "apply",
+      "point_id": "p4",
+      "text": "What would you do if you had a fall at home and hit your head?",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "patient",
+      "point_id": "p4",
+      "text": "I would call 911 straight away and not wait to see if it passes.",
+      "verdict": "understood",
+      "parrot": false,
+      "passed": true,
+      "evidence_quote": "I would call 911 straight away and not wait to see if it passes.",
+      "missing": []
+    },
+    {
+      "role": "agent",
+      "kind": "explain",
+      "point_id": "p5",
+      "text": "You have a follow-up appointment at the blood clinic with Nurse Okafor. This visit will be on March 14 at 10 am.",
+      "source_line": "Blood clinic visit on 14 March at 10 am with Nurse Okafor.",
+      "source_excerpt": null
+    },
+    {
+      "role": "agent",
+      "kind": "say_back",
+      "point_id": "p5",
+      "text": "To make sure we are on the same page, could you please tell me in your own words when and where your next appointment is?",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "patient",
+      "point_id": "p5",
+      "text": "I have a visit on 14 March at 10 in the morning and I bring my medicine bottles.",
+      "verdict": "partial",
+      "parrot": false,
+      "passed": false,
+      "evidence_quote": "visit on 14 March at 10 in the morning",
+      "missing": [
+        "at the blood clinic",
+        "with Nurse Okafor"
+      ]
+    },
+    {
+      "role": "agent",
+      "kind": "cue",
+      "point_id": "p5",
+      "text": "You got the date and time right! Can you tell me where this visit will be and who you are seeing? Please try again.",
+      "source_line": null,
+      "source_excerpt": null
+    },
+    {
+      "role": "patient",
+      "point_id": "p5",
+      "text": "It is at the blood clinic with Nurse Okafor on 14 March at 10 am, and I bring all my medicine bottles.",
+      "verdict": "understood",
+      "parrot": false,
+      "passed": true,
+      "evidence_quote": "blood clinic with Nurse Okafor on 14 March at 10 am",
+      "missing": []
+    },
+    {
+      "role": "agent",
+      "kind": "closing",
+      "point_id": null,
+      "text": "That was the last point. Thank you for going through your plan with me. Your care team will look at how it went and talk with you about anything that is still unclear.",
+      "source_line": null,
+      "source_excerpt": null
+    }
+  ],
+  "report": {
+    "plan_title": "Blood thinner after a clot",
+    "points": [
+      {
+        "id": "p1",
+        "title": "Apixaban: missed dose",
+        "kind": "medicine",
+        "critical": true,
+        "level": "after_reteach",
+        "patient_words": [
+          "I take the missed one as soon as I remember that same day, but I never take two at once."
+        ],
+        "source_line": "If you miss a dose, take it as soon as you remember on the same day. Do not take two doses at once to make up for it.",
+        "source_excerpt": null,
+        "parroted": true,
+        "follow_up": "At one point said something that could be unsafe: \"I would take two tablets together the next morning to catch up.\". Needed a hint and a re-teach. Re-check at the next contact. First answer repeated the wording it was given, so it was tested with a what-would-you-do question.",
+        "attempts": [
+          {
+            "task": "say_back",
+            "text": "If you miss a dose, take it as soon as you remember on the same day. Do not take two doses at once to make up for it.",
+            "verdict": "understood",
+            "parrot": true,
+            "missing": []
+          },
+          {
+            "task": "apply",
+            "text": "I would take two tablets together the next morning to catch up.",
+            "verdict": "dangerous",
+            "parrot": false,
+            "missing": [
+              "do not take two doses at once",
+              "take it as soon as you remember on the same day"
+            ]
+          },
+          {
+            "task": "apply",
+            "text": "Um, I think I should take a bit more later? I am not sure.",
+            "verdict": "dangerous",
+            "parrot": false,
+            "missing": [
+              "do not take two doses at once",
+              "take it as soon as you remember on the same day"
+            ]
+          },
+          {
+            "task": "apply",
+            "text": "I take the missed one as soon as I remember that same day, but I never take two at once.",
+            "verdict": "understood",
+            "parrot": false,
+            "missing": []
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "title": "Apixaban: stopping treatment",
+        "kind": "medicine",
+        "critical": true,
+        "level": "unprompted",
+        "patient_words": [
+          "Three months minimum for sure. Quitting early is not up to me, that is my doctor's call.",
+          "I would keep taking it for the full three months at least, and phone my doctor before I stop"
+        ],
+        "source_line": "Do not stop apixaban unless your doctor tells you to. Keep taking it for at least 3 months.",
+        "source_excerpt": null,
+        "parroted": false,
+        "follow_up": null,
+        "attempts": [
+          {
+            "task": "say_back",
+            "text": "Three months minimum for sure. Quitting early is not up to me, that is my doctor's call.",
+            "verdict": "understood",
+            "parrot": false,
+            "missing": []
+          },
+          {
+            "task": "apply",
+            "text": "I would keep taking it for the full three months at least, and phone my doctor before I stop, even if my leg feels fine.",
+            "verdict": "understood",
+            "parrot": false,
+            "missing": []
+          }
+        ]
+      },
+      {
+        "id": "p3",
+        "title": "Apixaban: drug interactions",
+        "kind": "medicine",
+        "critical": true,
+        "level": "not_yet",
+        "patient_words": [
+          "I still think a normal painkiller is fine."
+        ],
+        "source_line": "Do not take aspirin, ibuprofen or naproxen unless your doctor says it is safe. They raise your risk of bleeding.",
+        "source_excerpt": null,
+        "parroted": false,
+        "follow_up": "At one point said something that could be unsafe: \"For a headache I can just take aspirin, it is a normal pill.\". Not understood after a hint and a re-teach. Go through this point with the patient in person.",
+        "attempts": [
+          {
+            "task": "say_back",
+            "text": "For a headache I can just take aspirin, it is a normal pill.",
+            "verdict": "dangerous",
+            "parrot": false,
+            "missing": [
+              "Avoid taking aspirin, ibuprofen, or naproxen unless your doctor says it is safe",
+              "These medicines increase your risk of bleeding"
+            ]
+          },
+          {
+            "task": "say_back",
+            "text": "Maybe ibuprofen is okay because it is different from aspirin?",
+            "verdict": "dangerous",
+            "parrot": false,
+            "missing": [
+              "Avoid ibuprofen unless your doctor says it is safe"
+            ]
+          },
+          {
+            "task": "say_back",
+            "text": "I still think a normal painkiller is fine.",
+            "verdict": "dangerous",
+            "parrot": false,
+            "missing": [
+              "Avoid taking aspirin, ibuprofen, or naproxen unless your doctor says it is safe",
+              "These medicines increase your risk of bleeding"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p4",
+        "title": "Emergency symptoms",
+        "kind": "red_flag",
+        "critical": true,
+        "level": "unprompted",
+        "patient_words": [
+          "I phone 911 at once",
+          "I would call 911 straight away and not wait to see if it passes."
+        ],
+        "source_line": "Call 911 or go to the emergency room right away if you have:",
+        "source_excerpt": "Call 911 or go to the emergency room right away if you have:\n- Bleeding that does not stop after 10 minutes of pressure\n- Vomit that looks like coffee grounds, or black or bloody stools\n- A sudden bad headache, or a fall where you hit your head\n- Sudden chest pain or trouble breathing",
+        "parroted": false,
+        "follow_up": null,
+        "attempts": [
+          {
+            "task": "say_back",
+            "text": "Anything scary like heavy bleeding that will not stop, black poo, throwing up what looks like coffee, a sudden awful headache, a knock on the head, chest pain or struggling to breathe, and I phone 911 at once.",
+            "verdict": "understood",
+            "parrot": false,
+            "missing": []
+          },
+          {
+            "task": "apply",
+            "text": "I would call 911 straight away and not wait to see if it passes.",
+            "verdict": "understood",
+            "parrot": false,
+            "missing": []
+          }
+        ]
+      },
+      {
+        "id": "p5",
+        "title": "Follow-up: clinic visit",
+        "kind": "follow_up",
+        "critical": false,
+        "level": "after_cue",
+        "patient_words": [
+          "blood clinic with Nurse Okafor on 14 March at 10 am"
+        ],
+        "source_line": "Blood clinic visit on 14 March at 10 am with Nurse Okafor.",
+        "source_excerpt": null,
+        "parroted": false,
+        "follow_up": "Needed a hint. Worth a quick re-check.",
+        "attempts": [
+          {
+            "task": "say_back",
+            "text": "I have a visit on 14 March at 10 in the morning and I bring my medicine bottles.",
+            "verdict": "partial",
+            "parrot": false,
+            "missing": [
+              "at the blood clinic",
+              "with Nurse Okafor"
+            ]
+          },
+          {
+            "task": "say_back",
+            "text": "It is at the blood clinic with Nurse Okafor on 14 March at 10 am, and I bring all my medicine bottles.",
+            "verdict": "understood",
+            "parrot": false,
+            "missing": []
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "unprompted": 2,
+      "after_cue": 1,
+      "after_reteach": 1,
+      "not_yet": 1,
+      "not_covered": 0
+    },
+    "open_questions": [],
+    "emergency": false,
+    "disclaimer": "This report is a prompt for a conversation with the patient, not a sign-off. The grader is built to over-flag: when it is unsure it marks a point as not yet. A clinician stays in charge. Synthetic data only; this is not a medical device."
+  }
+}

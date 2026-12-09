@@ -1,0 +1,46 @@
+{
+  "points": [
+    {
+      "title": "Furosemide: when to take",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "Take one tablet of Furosemide 40 mg every morning to prevent waking up at night to use the bathroom.",
+      "source_line": "Furosemide 40 mg (a water pill): take 1 tablet every morning. Taking it in the morning keeps you from getting up at night.",
+      "id": "p1"
+    },
+    {
+      "title": "Call clinic for weight gain",
+      "kind": "red_flag",
+      "critical": true,
+      "patient_should_know": "You must call the clinic at 555-0121 if you gain 3 pounds in a single day or 5 pounds in a week.",
+      "source_line": "Call the clinic at 555-0121 if you gain 3 pounds in 1 day or 5 pounds in 1 week.",
+      "id": "p2"
+    },
+    {
+      "title": "Emergency breathing trouble",
+      "kind": "red_flag",
+      "critical": true,
+      "patient_should_know": "Call 911 immediately if you have severe trouble breathing or cannot lie down because of it.",
+      "source_line": "- Severe trouble breathing, or you cannot lie down because of it",
+      "id": "p3"
+    },
+    {
+      "title": "Swelling in feet or ankles",
+      "kind": "red_flag",
+      "critical": true,
+      "patient_should_know": "Call the clinic if you notice worsening swelling in your feet or ankles.",
+      "source_line": "Swelling in your feet or ankles that is getting worse also means you should call the clinic.",
+      "id": "p4"
+    },
+    {
+      "title": "Heart clinic visit",
+      "kind": "follow_up",
+      "critical": false,
+      "patient_should_know": "Attend your heart clinic visit on January 9 at 1 pm and remember to bring your weight log.",
+      "source_line": "Heart clinic visit on 9 January at 1 pm. Bring your weight log.",
+      "id": "p5"
+    }
+  ],
+  "dropped": [],
+  "warnings": []
+}

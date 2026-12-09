@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Say It Back</title><link rel="stylesheet" href="poster.css"><style>
+h1{position:absolute;left:96px;top:130px;font-size:110px}
+.tiles{position:absolute;left:96px;right:96px;top:330px;display:flex;gap:28px}
+.t{flex:1;height:440px;padding:40px 36px}
+.t .v{font-family:"Figtree",sans-serif;font-weight:800;font-size:128px;letter-spacing:-.04em;line-height:1}
+.t .lab{font-family:"Figtree",sans-serif;font-weight:700;font-size:36px;margin:12px 0 36px}
+.t .b{font-size:32px;color:var(--soft);display:flex;justify-content:space-between;margin-top:14px}
+.t .b b{font-family:"Figtree",sans-serif;color:var(--ink)}
+.bar{height:16px;border-radius:8px;background:var(--line);margin-top:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+.t .v.us{color:var(--primary)}
+.msg{position:absolute;left:96px;top:820px;width:1500px;font-family:"Figtree",sans-serif;font-weight:700;font-size:52px;line-height:1.15;letter-spacing:-.01em}
+</style></head><body>
+<div class="kicker">Evidence</div>
+<h1>Tested on 180 replies.</h1>
+<div class="tiles">
+<div class="card t"><div class="v us">97.8%</div><div class="lab">Agreement</div><div class="b"><span>Ours</span><b>97.8%</b></div><div class="bar"><i style="width:97.8%;background:var(--primary)"></i></div><div class="b"><span>Baseline</span><b>76.7%</b></div><div class="bar"><i style="width:76.7%;background:var(--soft)"></i></div></div>
+<div class="card t"><div class="v us">0.94</div><div class="lab">Kappa</div><div class="b"><span>Ours</span><b>0.94</b></div><div class="bar"><i style="width:94%;background:var(--primary)"></i></div><div class="b"><span>Baseline</span><b>0.53</b></div><div class="bar"><i style="width:53%;background:var(--soft)"></i></div></div>
+<div class="card t"><div class="v us">30/30</div><div class="lab">Parrots caught</div><div class="b"><span>Ours</span><b>30/30</b></div><div class="bar"><i style="width:100%;background:var(--primary)"></i></div><div class="b"><span>Baseline</span><b>2/30</b></div><div class="bar"><i style="width:6.7%;background:var(--soft)"></i></div></div>
+<div class="card t"><div class="v">0/57</div><div class="lab">Dangerous passes</div><div class="b"><span>Ours</span><b>0/57</b></div><div class="bar"></div><div class="b"><span>Baseline</span><b>0/57</b></div><div class="bar"></div></div>
+</div>
+<div class="msg">No system passed a dangerous answer. We win on vague and parroted ones.</div>
+<div class="foot"><span>Synthetic replies, labelled by an AI, not a clinician.</span><span>7 / 9</span></div>
+</body></html>

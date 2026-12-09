@@ -1,0 +1,46 @@
+{
+  "points": [
+    {
+      "title": "Amoxicillin: dosing schedule",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "Give 7.5 ml of amoxicillin by mouth twice a day, in the morning and evening, about 12 hours apart.",
+      "source_line": "Give 7.5 ml by mouth 2 times a day, in the morning and in the evening, about 12 hours apart.",
+      "id": "p1"
+    },
+    {
+      "title": "Amoxicillin: complete the course",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "Give the medicine for the full 10 days, even if your child starts to feel better after 2 or 3 days.",
+      "source_line": "Give it for 10 days, even if your child feels better after 2 or 3 days.",
+      "id": "p2"
+    },
+    {
+      "title": "Emergency signs",
+      "kind": "red_flag",
+      "critical": true,
+      "patient_should_know": "Call 911 immediately if your child has trouble breathing, swelling of the face or lips, or a rash with hives after taking a dose.",
+      "source_line": "Call 911 right away if your child has trouble breathing, swelling of the face or lips, or a rash with hives after a dose.",
+      "id": "p3"
+    },
+    {
+      "title": "Fever after starting antibiotic",
+      "kind": "red_flag",
+      "critical": false,
+      "patient_should_know": "Call the clinic if your child's fever is still above 102 F after two days of taking the antibiotic.",
+      "source_line": "- Fever is still above 102 F after 2 days of the antibiotic",
+      "id": "p4"
+    },
+    {
+      "title": "Follow-up ear check",
+      "kind": "follow_up",
+      "critical": false,
+      "patient_should_know": "Bring your child for an ear check on January 21 at 9 am, or call 555-0177 to reschedule.",
+      "source_line": "Ear check on 21 January at 9 am. Call 555-0177 to change the time.",
+      "id": "p5"
+    }
+  ],
+  "dropped": [],
+  "warnings": []
+}

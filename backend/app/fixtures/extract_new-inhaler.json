@@ -1,0 +1,46 @@
+{
+  "points": [
+    {
+      "title": "Daily inhaler: fluticasone",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "You must use 2 puffs of your brown fluticasone inhaler every morning and every night, even when you feel well.",
+      "source_line": "Your DAILY inhaler (preventer) is the brown one: fluticasone. Use 2 puffs every morning and 2 puffs every night, even when you feel well.",
+      "id": "p1"
+    },
+    {
+      "title": "Rescue inhaler: albuterol",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "Use 2 puffs of your blue albuterol inhaler only when you are wheezing, coughing, or short of breath.",
+      "source_line": "Your RESCUE inhaler (reliever) is the blue one: albuterol. Use 2 puffs only when you are wheezing, coughing or short of breath.",
+      "id": "p2"
+    },
+    {
+      "title": "Emergency: blue inhaler ineffective",
+      "kind": "red_flag",
+      "critical": true,
+      "patient_should_know": "Call 911 right away if your blue inhaler does not help your breathing within 15 minutes.",
+      "source_line": "- The blue inhaler does not help your breathing within 15 minutes",
+      "id": "p3"
+    },
+    {
+      "title": "Emergency: severe shortness of breath",
+      "kind": "red_flag",
+      "critical": true,
+      "patient_should_know": "Call 911 immediately if you are too short of breath to speak a full sentence.",
+      "source_line": "- You are too short of breath to speak a full sentence",
+      "id": "p4"
+    },
+    {
+      "title": "Follow-up appointment",
+      "kind": "follow_up",
+      "critical": false,
+      "patient_should_know": "You have a breathing test and visit scheduled for April 6 at 2 pm.",
+      "source_line": "Breathing test and visit on 6 April at 2 pm.",
+      "id": "p5"
+    }
+  ],
+  "dropped": [],
+  "warnings": []
+}

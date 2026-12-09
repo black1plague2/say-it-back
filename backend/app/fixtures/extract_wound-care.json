@@ -1,0 +1,46 @@
+{
+  "points": [
+    {
+      "title": "Acetaminophen limit",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "Take two 500 mg tablets of acetaminophen every 6 hours as needed for pain, but do not exceed 8 tablets in 24 hours.",
+      "source_line": "Take acetaminophen 500 mg, 2 tablets every 6 hours as needed for pain. Do not take more than 8 tablets in 24 hours.",
+      "id": "p1"
+    },
+    {
+      "title": "Emergency symptoms",
+      "kind": "red_flag",
+      "critical": true,
+      "patient_should_know": "Call 911 immediately if you experience chest pain, trouble breathing, or a swollen, painful calf.",
+      "source_line": "Call 911 right away for chest pain, trouble breathing or a swollen, painful calf.",
+      "id": "p2"
+    },
+    {
+      "title": "Fever warning",
+      "kind": "red_flag",
+      "critical": true,
+      "patient_should_know": "Call the surgeon if you develop a fever of 101 F or higher.",
+      "source_line": "- Fever of 101 F or higher",
+      "id": "p3"
+    },
+    {
+      "title": "Lifting restriction",
+      "kind": "follow_up",
+      "critical": false,
+      "patient_should_know": "Do not lift anything heavier than 10 pounds for 4 weeks.",
+      "source_line": "Do not lift anything heavier than 10 pounds (a full gallon of milk is about 8 pounds) for 4 weeks.",
+      "id": "p4"
+    },
+    {
+      "title": "Follow-up appointment",
+      "kind": "follow_up",
+      "critical": false,
+      "patient_should_know": "Attend your wound check appointment with Dr. Lindqvist on February 2 at 11 am.",
+      "source_line": "Wound check with Dr. Lindqvist on 2 February at 11 am.",
+      "id": "p5"
+    }
+  ],
+  "dropped": [],
+  "warnings": []
+}

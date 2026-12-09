@@ -1,0 +1,46 @@
+{
+  "points": [
+    {
+      "title": "Apixaban: missed dose",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "If you miss a dose of apixaban, take it as soon as you remember on the same day, but do not take two doses at once.",
+      "source_line": "If you miss a dose, take it as soon as you remember on the same day. Do not take two doses at once to make up for it.",
+      "id": "p1"
+    },
+    {
+      "title": "Apixaban: stopping treatment",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "Do not stop taking apixaban unless instructed by your doctor, and continue taking it for at least 3 months.",
+      "source_line": "Do not stop apixaban unless your doctor tells you to. Keep taking it for at least 3 months.",
+      "id": "p2"
+    },
+    {
+      "title": "Apixaban: drug interactions",
+      "kind": "medicine",
+      "critical": true,
+      "patient_should_know": "Avoid taking aspirin, ibuprofen, or naproxen unless your doctor says it is safe, as they increase your risk of bleeding.",
+      "source_line": "Do not take aspirin, ibuprofen or naproxen unless your doctor says it is safe. They raise your risk of bleeding.",
+      "id": "p3"
+    },
+    {
+      "title": "Emergency symptoms",
+      "kind": "red_flag",
+      "critical": true,
+      "patient_should_know": "Call 911 or go to the emergency room immediately if you experience severe bleeding, coffee-ground vomit, bloody stools, a sudden bad headache, a head injury, chest pain, or breathing difficulties.",
+      "source_line": "Call 911 or go to the emergency room right away if you have:",
+      "id": "p4"
+    },
+    {
+      "title": "Follow-up: clinic visit",
+      "kind": "follow_up",
+      "critical": false,
+      "patient_should_know": "You have a follow-up appointment at the blood clinic with Nurse Okafor on March 14 at 10 am.",
+      "source_line": "Blood clinic visit on 14 March at 10 am with Nurse Okafor.",
+      "id": "p5"
+    }
+  ],
+  "dropped": [],
+  "warnings": []
+}
