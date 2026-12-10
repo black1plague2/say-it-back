@@ -108,6 +108,9 @@ class LRU:
                 self._d.popitem(last=False)
 
 
+MAX_TTS_CHARS = 500
+
+
 class GeminiVoice:
     """Speech to text and text to speech on Vertex AI. Tries each candidate model in order and
     remembers the first one that works."""
@@ -155,6 +158,7 @@ class GeminiVoice:
 
     def speak(self, text: str) -> bytes:
         """WAV bytes for `text`. Cached by text hash, so fixed messages are only generated once."""
+        text = text[:MAX_TTS_CHARS]
         key = hashlib.sha256(text.encode("utf-8")).hexdigest()
         hit = self._cache.get(key)
         if hit is not None:

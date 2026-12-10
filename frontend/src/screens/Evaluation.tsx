@@ -58,14 +58,14 @@ function Tiles({ d }: { d: EvalData }) {
           { name: "Ours", shown: pct(o.accuracy, 1), f: o.accuracy }, { name: "Baseline", shown: pct(b.accuracy, 1), f: b.accuracy, base: true }]} />
         <Tile title="Kappa" value={o.kappa.toFixed(2)} rows={[
           { name: "Ours", shown: o.kappa.toFixed(2), f: o.kappa }, { name: "Baseline", shown: b.kappa.toFixed(2), f: b.kappa, base: true }]} />
-        <Tile title="Word-for-word echoes caught" value={`${o.parrot_caught.caught}/${o.parrot_caught.n}`} rows={[
+        <Tile title="Parroted answers caught" value={`${o.parrot_caught.caught}/${o.parrot_caught.n}`} rows={[
           { name: "Ours", shown: `${o.parrot_caught.caught}/${o.parrot_caught.n}`, f: o.parrot_caught.caught / o.parrot_caught.n },
           { name: "Baseline", shown: `${b.parrot_caught.caught}/${b.parrot_caught.n}`, f: b.parrot_caught.caught / b.parrot_caught.n, base: true }]} />
         <Tile title="Dangerous passes" value={frac(o.dangerous_false_pass)} rows={[
           { name: "Ours", shown: frac(o.dangerous_false_pass), f: o.dangerous_false_pass.passed / o.dangerous_false_pass.n },
           { name: "Baseline", shown: frac(b.dangerous_false_pass), f: b.dangerous_false_pass.passed / b.dangerous_false_pass.n, base: true }]} />
       </div>
-      <p className="verdict" style={{ marginTop: 32 }}>No system passed a dangerous answer. We win on vague answers and word-for-word echoes.</p>
+      <p className="verdict" style={{ marginTop: 32 }}>No system passed a dangerous answer. We win on vague and parroted answers.</p>
       <p className="note-line">Synthetic replies, labelled by an AI. Ours is the live app with the newer echo check{o !== first ? ` (first run without it: ${pct(first.accuracy, 1)} agreement)` : ""}. Limits are below.</p>
     </section>
   );
@@ -88,7 +88,7 @@ function HardTest({ d }: { d: EvalData }) {
           <tbody>
             <tr><th scope="row">Reworded echoes caught</th><td className="should-miss">{echo(o)}</td><td>{echo(g)}</td><td>{echo(b)}</td></tr>
             <tr><th scope="row">Tricky replies judged right</th><td>{tricky(o)}</td><td>{tricky(g)}</td><td>{tricky(b)}</td></tr>
-            {rr && <tr><th scope="row">Run-to-run: verdicts that changed on a second run of the first {rr.n}</th><td>{rr.verdict_flips}</td><td colSpan={2}>Pass or fail changed: {rr.pass_flips}</td></tr>}
+            {rr && <tr><th scope="row">Run to run: verdicts that changed on a second run of the first {rr.n}</th><td>{rr.verdict_flips}</td><td colSpan={2}>Pass or fail changed: {rr.pass_flips}</td></tr>}
           </tbody>
         </table>
       </div>
@@ -98,9 +98,9 @@ function HardTest({ d }: { d: EvalData }) {
         <summary>Harder test details</summary>
         <p>{h.method}</p>
         {rr && <p>Run to run, {rr.verdict_flips} of {rr.n} grader verdicts changed and {rr.pass_flips} pass or fail decisions changed. {rr.flipped.map((f) => `"${f.reply}" went ${f.run1} to ${f.run2}.`).join(" ")}</p>}
-        <div className="rows-wrap" tabIndex={0} role="region" aria-label="Every harder-test reply">
+        <div className="rows-wrap" tabIndex={0} role="region" aria-label="Every harder test reply">
           <table className="rows">
-            <caption className="sr">Every harder-test reply, how it was made, the label reasoning and each system's decision</caption>
+            <caption className="sr">Every harder test reply, how it was made, the label reasoning and each system's decision</caption>
             <thead><tr>{["ID", "Plan", "Label", "Reply", "How made", "Why this label", "Ours", "Baseline"].map((x) => <th key={x} scope="col" className="l">{x}</th>)}</tr></thead>
             <tbody>
               {h.rows.map((r) => (
@@ -147,7 +147,8 @@ function EchoCheck({ d }: { d: EvalData }) {
 }
 
 function Heat({ d }: { d: EvalData }) {
-  const a = d.summary.all;
+  const live = d.echo_v2?.dev?.original_180_live_metrics;
+  const a = live ? { ...d.summary.all, ours_pass: live } : d.summary.all;
   return (
     <section aria-labelledby="bl">
       <h2 id="bl">What gets through</h2>
@@ -179,13 +180,13 @@ function Heat({ d }: { d: EvalData }) {
 }
 
 function Confusion({ d }: { d: EvalData }) {
-  const o = d.summary.all.ours_pass;
+  const o = d.echo_v2?.dev?.original_180_live_metrics ?? d.summary.all.ours_pass;
   return (
     <details>
       <summary>Confusion matrix</summary>
       <div className="tbl-wrap">
         <table>
-          <caption>All {o.n} replies. Rows: what the reply should get. Columns: what Say It Back did.</caption>
+          <caption>All {o.n} replies. Rows: what the reply should get. Columns: what the live Say It Back did.</caption>
           <thead><tr><th scope="col">Reply should</th><th scope="col">Passed</th><th scope="col">Held back</th></tr></thead>
           <tbody>
             <tr><th scope="row">Pass</th><td>{o.tp}</td><td className="should-miss">{o.fn}</td></tr>
@@ -208,7 +209,7 @@ function Languages({ d }: { d: EvalData }) {
       <summary>English and Hindi</summary>
       <div className="tbl-wrap">
         <table>
-          <caption>Accuracy and kappa by language, for all three systems.</caption>
+          <caption>Accuracy and kappa by language, for all three systems. First run, before the newer echo check.</caption>
           <thead>
             <tr><th scope="col">Language</th><th scope="col">Replies</th>
               {SYSTEMS.map((x) => <th key={x.key} scope="col">{x.name}: accuracy, kappa</th>)}
@@ -242,7 +243,7 @@ function ParrotRule({ d }: { d: EvalData }) {
       <div className="tbl-wrap">
         <table>
           <caption>The same {v2.n} replies under the first and second parrot rule.</caption>
-          <thead><tr><th scope="col">Measure</th><th scope="col">Rule v1</th><th scope="col">Rule v{r.version} (now)</th></tr></thead>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Rule v1</th><th scope="col">Rule v{r.version} (first run)</th></tr></thead>
           <tbody>
             <tr><th scope="row">Correct answers passed</th><td>{v1.correct_answers_passed.passed}/{v1.correct_answers_passed.n}</td><td>{v2.correct_answers_passed.passed}/{v2.correct_answers_passed.n}</td></tr>
             <tr><th scope="row">Parrot echoes caught</th><td>{v1.parrot_caught.caught}/{v1.parrot_caught.n}</td><td>{v2.parrot_caught.caught}/{v2.parrot_caught.n}</td></tr>
@@ -252,7 +253,7 @@ function ParrotRule({ d }: { d: EvalData }) {
         </table>
       </div>
       <p>
-        I changed the rule after seeing these replies, so the numbers above are not a clean test of v{r.version}. On a separate held-out set,
+        I changed the rule after seeing these replies, so the numbers above are not a clean test of v{r.version}. On a separate held out set,
         {" "}{r.holdout.correct} of {r.holdout.n} replies were classified correctly. {r.holdout.note}
       </p>
       <p className="hint">{r.grader_not_rerun}</p>
@@ -273,7 +274,7 @@ function Browse({ d }: { d: EvalData }) {
           <option value="all">All kinds</option>
           {LABELS.map((l) => <option key={l.key} value={l.key}>{l.name}</option>)}
         </select>
-        <span className="hint" aria-live="polite">{rows.length} shown</span>
+        <span className="hint" aria-live="polite">{rows.length} shown. Say It Back column: first run, before the newer echo check.</span>
       </div>
       <div className="rows-wrap" tabIndex={0} role="region" aria-label="Every evaluated reply">
         <table className="rows">

@@ -27,3 +27,19 @@ This is a focused review in security-audit guidance mode, not a full audit. It's
 ## 9 Dec follow-up (improvement loop, round 1)
 - **I1-S1 (medium), fixed:** a rolling 24-hour cap on model calls now sits next to the hourly one (`MAX_MODEL_CALLS_PER_DAY`, default 4,000). Every Gemini and TTS call goes through `guard.record_model_call()`, which refuses and counts nothing once either cap is used up. Live settings: 600 an hour and 3,000 a day. A ₹1,700 billing budget alert backs this up, but it only warns.
 - Cloud Run setup was checked: the runtime service account has only `roles/aiplatform.user` and no keys, scaling is capped at 2 instances, and there are no secrets in the env.
+
+## Release checkpoint, 11 Dec 2026
+
+An independent audit (docs/AUDIT_2026-12-11.md) found two high and five medium security issues. Status after the fix:
+
+| Finding | Fix |
+|---|---|
+| SEC-01 high: a typed answer could tell the grader to pass it | Patient text has the data delimiters removed, and an answer that talks to the grader (words like verdict, grader, rubric, ignore previous) is never sent to the model: it is treated as unsure and asked again. Checked on all 338 evaluation replies: none trip it, so the published figures do not change. Tests cover both attack messages from the audit. |
+| SEC-02 high: key points sent by the browser had no length limit | Title 120, explanation 400, source line 600 characters; longer requests get 422. |
+| SEC-03 medium: call caps counted per instance | The service runs on one instance, so the hourly and daily caps are exact while it runs. They still reset when the instance restarts after being idle; the billing budget is the backstop. |
+| SEC-04 medium: one visitor could use up the cap | 120 answers an hour per address, and a session ends politely after 60 answers. |
+| SEC-05 medium: parallel answers to one session could hold every worker | A second answer while one is being graded gets 409 at once. |
+| Lows fixed | HSTS and form-action in the headers, ENV=prod set in the image, spoken text capped at 500 characters, requests over 2.5 MB refused before they are read. |
+| Lows left open | No output token cap on model calls; dependencies not pinned and tests ship in the image; limits are per address, so someone rotating IPv6 addresses gets more. |
+
+The earlier line "prompt injection fixed in iteration 4" was wrong: the rubric told the model to ignore instructions, but nothing in code enforced it. It is enforced in code now.

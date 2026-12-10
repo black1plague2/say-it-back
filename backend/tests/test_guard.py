@@ -178,10 +178,11 @@ def test_security_headers_on_every_response(client):
         h = r.headers
         assert h["x-content-type-options"] == "nosniff"
         assert h["referrer-policy"] == "no-referrer"
+        assert h["strict-transport-security"] == "max-age=31536000"
         assert h["permissions-policy"] == "microphone=(self), camera=()"
         csp = h["content-security-policy"]
         assert csp == guard.CSP
-        for part in ("default-src 'self'", "frame-ancestors 'none'", "base-uri 'self'", "media-src 'self' blob:",
+        for part in ("default-src 'self'", "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'", "media-src 'self' blob:",
                      "connect-src 'self'", "img-src 'self' data:", "font-src https://fonts.gstatic.com",
                      "style-src 'self' https://fonts.googleapis.com 'unsafe-inline'"):
             assert part in csp

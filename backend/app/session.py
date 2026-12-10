@@ -18,6 +18,9 @@ MsgKind = Literal["explain", "say_back", "apply", "cue", "reteach", "info", "eme
 CLOSING = ("That was the last point. Thank you for going through your plan with me. "
            "Your care team will look at how it went and talk with you about anything that is still unclear.")
 NOT_YET = "That is okay. This one needs a little more help, so I will mark it for your care team to go over with you."
+MAX_TURNS = 60  # a session ends politely after this many answers, so one session cannot run forever
+TURN_LIMIT_MESSAGE = ("We have talked for a long time, so I will stop here. "
+                      "Your care team will look at how it went and talk with you about anything that is still unclear.")
 PREGEN_WORKERS = 6
 PREGEN_WAIT = 20.0  # seconds to wait for a prepared line before writing it live
 PARROT_NOTE = "That sounds a lot like what I said. Let us try it a different way."
@@ -89,6 +92,7 @@ class Session:
         self.transcript: list[dict] = []
         self.created = time.time()
         self.touched = time.time()
+        self.turns = 0
         self._task_question = ""
         self._last_teach = ""
         self._prep: dict[tuple[int, str], Future] = {}  # (point index, kind) -> line being written ahead of time
@@ -204,6 +208,11 @@ class Session:
     def turn(self, text: str) -> TurnResult:
         self.touched = time.time()
         if self.ended:
+            return self._result()
+        self.turns += 1
+        if self.turns > MAX_TURNS:
+            self.ended = True
+            self._say(TURN_LIMIT_MESSAGE, "closing")
             return self._result()
         text = text.strip()
         if not text:  # nothing said: ask again, no attempt, no cue

@@ -1,11 +1,11 @@
-"""Care-team report built from session state. A prompt for a nurse's conversation, not a sign-off."""
+"""Care-team report built from session state. A prompt for a nurse's conversation, not a sign off."""
 from __future__ import annotations
 
 from .session import Session
 
 DISCLAIMER = (
-    "This report is a prompt for a conversation with the patient, not a sign-off. "
-    "The grader is built to over-flag: when it is unsure it marks a point as not yet. "
+    "This report is a prompt for a conversation with the patient, not a sign off. "
+    "The grader is built to over flag: when it is unsure it marks a point as not yet. "
     "A clinician stays in charge. Synthetic data only; this is not a medical device."
 )
 
@@ -28,18 +28,18 @@ def build_report(s: Session, plan_title: str | None = None) -> dict:
         else:
             summary[st.level] += 1  # type: ignore[index]
             if st.level == "not_yet":
-                follow = "Not understood after a hint and a re-teach. Go through this point with the patient in person."
+                follow = "Not understood after a hint and a reteach. Go through this point with the patient in person."
             elif st.level == "after_reteach":
-                follow = "Needed a hint and a re-teach. Re-check at the next contact."
+                follow = "Needed a hint and a reteach. Recheck at the next contact."
             elif st.level == "after_cue":
-                follow = ("First answer repeated the wording it was given, then a what-would-you-do question was answered. "
-                          "Worth a quick re-check." if st.parroted and not st.cue_used
-                          else "Needed a hint. Worth a quick re-check.")
+                follow = ("First answer repeated the wording it was given, then a what would you do question was answered. "
+                          "Worth a quick recheck." if st.parroted and not st.cue_used
+                          else "Needed a hint. Worth a quick recheck.")
         if unsafe:
             note = f'At one point said something that could be unsafe: "{unsafe[0].text}".'
             follow = f"{note} {follow}" if follow else note
         if st.parroted and (st.cue_used or st.level != "after_cue"):
-            note = "First answer repeated the wording it was given, so it was tested with a what-would-you-do question."
+            note = "First answer repeated the wording it was given, so it was tested with a what would you do question."
             follow = f"{follow} {note}" if follow else note
         points.append({
             "id": p.id, "title": p.title, "kind": p.kind, "critical": p.critical,

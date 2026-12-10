@@ -5,7 +5,7 @@ export type GlyphKind = Level | "pending";
 
 /** Short names for tight places (counts, legends). The full label is LEVEL_LABEL. */
 export const LEVEL_SHORT: Record<Level, string> = {
-  unprompted: "Unprompted", after_cue: "After a cue", after_reteach: "After re-teach", not_yet: "Not yet",
+  unprompted: "Unprompted", after_cue: "After a cue", after_reteach: "After reteach", not_yet: "Not yet",
 };
 
 /** Ladder glyphs: filled, three-quarter, half, ring with a dot. Shape plus colour, never colour alone. */

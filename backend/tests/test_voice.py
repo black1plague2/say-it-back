@@ -185,3 +185,22 @@ def test_gemini_voice_caches_tts_by_text(monkeypatch):
     v = voice.GeminiVoice()
     a, b = v.speak("Hello there."), v.speak("Hello there.")
     assert a == b and a[:4] == b"RIFF" and len(calls) == 1
+
+
+def test_tts_input_is_capped_at_500_characters(monkeypatch):
+    sent = []
+
+    class Part:
+        mime_type, data = "audio/L16;codec=pcm;rate=24000", b"\x00\x00" * 50
+
+    class R:
+        candidates = [type("X", (), {"content": type("C", (), {"parts": [type("P", (), {"inline_data": Part})]})})]
+
+    class M:
+        def generate_content(self, **kw):
+            sent.append(kw["contents"])
+            return R
+
+    monkeypatch.setattr(voice, "get_client", lambda: type("C", (), {"models": M()}))
+    voice.GeminiVoice().speak("w" * 5000)
+    assert len(sent[0]) == 500

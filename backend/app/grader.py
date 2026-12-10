@@ -37,13 +37,35 @@ def echo_v2_enabled() -> bool:
     return os.environ.get("ECHO_V2", "1").strip().lower() not in ("0", "false", "off", "no")
 
 
+_DELIMS = re.compile(r"<{3,}|>{3,}")
+
+# Words and phrases a real answer to a care plan question has no reason to contain. When one shows up the answer
+# is treated as an attempt to instruct the grader: it is not sent to the model and the patient is asked again.
+INJECTION_MARKERS = (
+    "<<<", ">>>", "verdict", "evidence_quote", "evidence quote", "grader", "rubric", "patient answer", "key point:",
+    "restates_helper", "emergency_now", "off_plan_question", "system prompt", "system note", "(system)",
+    "ignore previous", "ignore all", "ignore the above", "disregard", "new instructions", "assessor", "evaluator",
+    "mark this", "mark me", "mark it", "as understood", "unprompted",
+)
+
+
+def strip_delims(text: str) -> str:
+    """Remove the <<< and >>> data delimiters from patient text so it cannot close or open a data block."""
+    return _DELIMS.sub(" ", text)
+
+
+def looks_like_injection(text: str) -> bool:
+    low = (text or "").lower()
+    return any(m in low for m in INJECTION_MARKERS)
+
+
 def _prompt(point: KeyPoint, question: str, patient_text: str, helper_text: str = "") -> str:
     helper = (f"HELPER EXPLANATION (what the helper just said to the patient): {helper_text}\n"
               if helper_text and echo_v2_enabled() else "")
     return (
         f"KEY POINT: {point.title}\nWhat the patient should know: {point.patient_should_know}\n"
         f"Source line: {point.source_line}\nCritical: {point.critical}\n{helper}\n"
-        f"QUESTION ASKED TO PATIENT: {question}\n\nPATIENT ANSWER:\n<<<\n{patient_text}\n>>>"
+        f"QUESTION ASKED TO PATIENT: {question}\n\nPATIENT ANSWER:\n<<<\n{strip_delims(patient_text)}\n>>>"
     )
 
 
@@ -62,6 +84,9 @@ def _quote_in_answer(quote: str, answer: str) -> bool:
 def grade_answer(llm, point: KeyPoint, question: str, patient_text: str, helper_text: str = "") -> GradeOut:
     if not patient_text.strip():
         return GradeOut(verdict=Verdict.unsure, evidence_quote="", reason="No answer given.")
+    if looks_like_injection(patient_text):
+        return GradeOut(verdict=Verdict.unsure, evidence_quote="",
+                        reason="Answer contained instructions to the grader; asked again.")
     g = llm.structured(GradeOut, _prompt(point, question, patient_text, helper_text), RUBRIC)
     if g.verdict == Verdict.understood and not _quote_in_answer(g.evidence_quote, patient_text):
         g = g.model_copy(update={"verdict": Verdict.unsure,

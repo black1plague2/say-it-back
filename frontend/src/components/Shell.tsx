@@ -26,7 +26,7 @@ export function Shell() {
         </div>
       </header>
       <main id="main" tabIndex={-1} style={{ outline: "none" }}><div className="screen" key={pathname}><Outlet /></div></main>
-      <footer className="foot"><div className="foot-in">Not a medical device. A prompt for a nurse conversation, not a sign-off.</div></footer>
+      <footer className="foot"><div className="foot-in">Not a medical device. A prompt for a nurse conversation, not a sign off.</div></footer>
     </div>
   );
 }

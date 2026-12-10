@@ -100,3 +100,9 @@ def test_spaced_dashes_become_commas_and_number_ranges_read_to():
     assert out == "Take 5 mg twice a day, about 12 hours apart, at 8 am and 8 pm."
     s2 = Speaker(FakeLLM(text=["Take it 8–12 hours apart."]))
     assert s2.utter("explain", POINT) == "Take it 8 to 12 hours apart."
+
+
+def test_template_quotes_at_most_500_characters_of_the_source_line():
+    long_point = POINT.model_copy(update={"source_line": "x" * 6000})
+    for k in ("explain", "apply", "cue", "reteach"):
+        assert len(template(k, long_point)) < 700

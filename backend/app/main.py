@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import os
 import threading
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
@@ -74,6 +74,21 @@ app = FastAPI(title="Say It Back", version="0.1", lifespan=lifespan,
               openapi_url=None if _prod else "/openapi.json")
 
 
+MAX_BODY_BYTES = 2_500_000  # a little above the 2 MB audio cap
+
+
+@app.middleware("http")
+async def limit_body_size(request: Request, call_next):
+    """Refuse an oversize request from its Content-Length before the framework reads the body."""
+    try:
+        declared = int(request.headers.get("content-length", "0"))
+    except ValueError:
+        declared = 0
+    if declared > MAX_BODY_BYTES:
+        return JSONResponse({"detail": "That upload is too large."}, status_code=413)
+    return await call_next(request)
+
+
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
     response = await call_next(request)
@@ -91,9 +106,18 @@ class ExtractIn(BaseModel):
     text: str = Field(min_length=1, max_length=MAX_PLAN_CHARS)
 
 
+class KeyPointIn(KeyPoint):
+    """A key point sent by the client. Length limits apply here only, so a long model extraction never fails."""
+    id: str = Field(max_length=32)
+    title: str = Field(max_length=120)
+    patient_should_know: str = Field(max_length=400)
+    source_line: str = Field(max_length=600)
+    source_excerpt: str | None = Field(default=None, max_length=2000)
+
+
 class SessionIn(BaseModel):
-    plan_id: str | None = None
-    points: list[KeyPoint] | None = Field(default=None, max_length=8)
+    plan_id: str | None = Field(default=None, max_length=64)
+    points: list[KeyPointIn] | None = Field(default=None, max_length=8)
     plan_text: str | None = Field(default=None, max_length=MAX_PLAN_CHARS)
 
     @model_validator(mode="after")
@@ -201,10 +225,24 @@ def _get(sid: str) -> Session:
     return s
 
 
-@app.post("/api/sessions/{sid}/turn", dependencies=[Depends(guard.require_model)])
+BUSY_TURN = "Still working on your last answer."
+
+
+@contextmanager
+def _turn_lock(s: Session):
+    """One turn at a time per session. A second turn is refused at once instead of holding a worker thread."""
+    if not s.lock.acquire(blocking=False):
+        raise HTTPException(409, BUSY_TURN)
+    try:
+        yield
+    finally:
+        s.lock.release()
+
+
+@app.post("/api/sessions/{sid}/turn", dependencies=[Depends(guard.require_model), Depends(guard.limit_turn)])
 def turn(sid: str, body: TurnIn):
     s = _get(sid)
-    with s.lock:
+    with _turn_lock(s):
         return s.turn(body.text)
 
 
@@ -212,7 +250,7 @@ _voice_limit = RateLimiter(limit=30, window=60)  # per session, per minute, for 
 _tts_limit = RateLimiter(limit=60, window=60)
 
 
-@app.post("/api/sessions/{sid}/voice-turn", dependencies=[Depends(guard.require_model)])
+@app.post("/api/sessions/{sid}/voice-turn", dependencies=[Depends(guard.require_model), Depends(guard.limit_turn)])
 def voice_turn(sid: str, audio: UploadFile = File(...), send: bool = Form(True), voice=Depends(get_voice)):
     """Audio in, transcript out. With send=true (default) the transcript goes through the same turn() as
     typed mode. With send=false only the transcript is returned so the patient can check it first."""
@@ -232,7 +270,7 @@ def voice_turn(sid: str, audio: UploadFile = File(...), send: bool = Form(True),
         raise HTTPException(422, "I did not hear anything. Hold the button while you speak, or type your answer.")
     if not send:
         return {"transcript": transcript, "sent": False}
-    with s.lock:
+    with _turn_lock(s):
         return {"transcript": transcript, "sent": True, **s.turn(transcript).model_dump()}
 
 

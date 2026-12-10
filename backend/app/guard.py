@@ -12,6 +12,7 @@ from fastapi import HTTPException, Request
 HOUR = 3600
 EXTRACT_PER_HOUR = 10
 SESSIONS_PER_HOUR = 20
+TURNS_PER_HOUR = 120
 DEFAULT_MAX_CALLS = 1500
 DAY = 24 * HOUR
 DEFAULT_MAX_CALLS_PER_DAY = 4000
@@ -20,9 +21,10 @@ BUSY_MESSAGE = "The live app is resting for a bit. The sample session and the ev
 
 CSP = ("default-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; "
        "font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; "
-       "connect-src 'self'; frame-ancestors 'none'; base-uri 'self'")
+       "connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
 SECURITY_HEADERS = {
     "Content-Security-Policy": CSP,
+    "Strict-Transport-Security": "max-age=31536000",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
     "Permissions-Policy": "microphone=(self), camera=()",
@@ -128,6 +130,7 @@ def record_model_call():
         daily_breaker.record()
 extract_limit = RateLimiter(EXTRACT_PER_HOUR, HOUR)
 session_limit = RateLimiter(SESSIONS_PER_HOUR, HOUR)
+turn_limit = RateLimiter(TURNS_PER_HOUR, HOUR)
 
 
 def reset():
@@ -138,6 +141,7 @@ def reset():
     daily_breaker.clear()
     extract_limit.clear()
     session_limit.clear()
+    turn_limit.clear()
 
 
 def client_ip(request: Request) -> str:
@@ -167,6 +171,12 @@ def limit_session_create(request: Request):
         raise HTTPException(503, BUSY_MESSAGE)
     if not session_limit.allow(client_ip(request)):
         raise _too_many("new sessions")
+
+
+def limit_turn(request: Request):
+    """Per IP cap on answers sent to /turn and /voice-turn (both share one count)."""
+    if not turn_limit.allow(client_ip(request)):
+        raise _too_many("answers")
 
 
 def require_model():

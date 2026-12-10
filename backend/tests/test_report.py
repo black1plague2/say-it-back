@@ -26,7 +26,7 @@ def test_report_levels_evidence_and_source_lines():
 
 def test_report_never_says_cleared():
     s = run([kp(1)], [G("understood", "x y")], ["x y z"])
-    assert "cleared" not in str(build_report(s)).lower().replace("not a sign-off", "")
+    assert "cleared" not in str(build_report(s)).lower().replace("not a sign off", "")
 
 
 def test_open_questions_and_emergency_are_reported():

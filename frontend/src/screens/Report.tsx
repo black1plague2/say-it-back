@@ -12,13 +12,13 @@ import type { Report, ReportPoint } from "../types";
 // One short action per level; the long backend note stays in "How it went".
 const NEXT: Record<string, string> = {
   unprompted: "Nothing to do.",
-  after_cue: "Quick re-check.",
-  after_reteach: "Re-check at the next contact.",
+  after_cue: "Quick recheck.",
+  after_reteach: "Recheck at the next contact.",
   not_yet: "Go over it in person.",
 };
 function nextStep(p: ReportPoint): string {
   if (!p.level) return "Not covered. Go over it with the patient.";
-  return NEXT[p.level] ?? "Re-check at the next contact.";
+  return NEXT[p.level] ?? "Recheck at the next contact.";
 }
 const trimEnd = (t: string) => t.trim().replace(/[.!?]+$/, "");
 
@@ -27,7 +27,7 @@ function Sheet({ r, date }: { r: Report; date: string }) {
   return (
     <article className="report stagger">
       <header>
-        <div className="row" style={{ justifyContent: "space-between" }}><span className="meta">Care-team report · {date}</span><SyntheticTag /></div>
+        <div className="row" style={{ justifyContent: "space-between" }}><span className="meta">Care team report · {date}</span><SyntheticTag /></div>
         <h1>{r.plan_title ?? "Pasted plan"}</h1>
       </header>
       {r.emergency && <EmergencyBanner text="The session stopped: the patient described a symptom that may be an emergency." />}

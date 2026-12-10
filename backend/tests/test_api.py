@@ -176,3 +176,65 @@ def test_blank_turn_text_is_rejected(client):
     sid = client.post("/api/sessions", json={"plan_id": "blood-thinner"}).json()["session_id"]
     assert client.post(f"/api/sessions/{sid}/turn", json={"text": "   "}).status_code == 422
     assert client.post(f"/api/sessions/{sid}/turn", json={"text": ""}).status_code == 422
+
+
+# --- SEC-02, SEC-04, SEC-05, SEC-11
+def test_oversize_client_point_fields_are_rejected_with_422(client):
+    for field, n in (("title", 121), ("patient_should_know", 401), ("source_line", 601)):
+        pt = _one_point()
+        pt[field] = "x" * n
+        r = client.post("/api/sessions", json={"plan_id": "blood-thinner", "points": [pt]})
+        assert r.status_code == 422, field
+    ok = _one_point()
+    ok["title"], ok["patient_should_know"] = "x" * 120, "y" * 400
+    assert client.post("/api/sessions", json={"plan_id": "blood-thinner", "points": [ok]}).status_code == 200
+
+
+def test_model_output_points_are_not_length_limited():
+    from app.models import ExtractedPoint
+    assert len(ExtractedPoint(title="t" * 500, kind="medicine", critical=False,
+                              patient_should_know="k" * 900, source_line="s" * 2000).title) == 500
+
+
+def test_oversize_request_body_is_413(client):
+    r = client.post("/api/extract", content=b"x" * 2_600_000, headers={"content-type": "application/json"})
+    assert r.status_code == 413 and r.headers["x-content-type-options"] == "nosniff"
+
+
+def test_second_turn_on_a_busy_session_is_409_not_a_wait(client):
+    sid = client.post("/api/sessions", json={"plan_id": "blood-thinner"}).json()["session_id"]
+    sess = main.store.get(sid)
+    assert sess.lock.acquire(blocking=False)
+    try:
+        r = client.post(f"/api/sessions/{sid}/turn", json={"text": "hello"})
+        assert r.status_code == 409 and r.json()["detail"] == "Still working on your last answer."
+    finally:
+        sess.lock.release()
+    client.llm.grades = [GradeOut(verdict="unsure", evidence_quote="", reason="r")]
+    assert client.post(f"/api/sessions/{sid}/turn", json={"text": "hello"}).status_code == 200
+    assert not sess.lock.locked()
+
+
+def test_turns_are_limited_per_ip(client, monkeypatch):
+    from app import guard
+    monkeypatch.setattr(guard.turn_limit, "limit", 2)
+    sid = client.post("/api/sessions", json={"plan_id": "blood-thinner"}).json()["session_id"]
+    client.llm.grades = [GradeOut(verdict="unsure", evidence_quote="", reason="r") for _ in range(5)]
+    assert client.post(f"/api/sessions/{sid}/turn", json={"text": "a"}).status_code == 200
+    assert client.post(f"/api/sessions/{sid}/turn", json={"text": "b"}).status_code == 200
+    r = client.post(f"/api/sessions/{sid}/turn", json={"text": "c"})
+    assert r.status_code == 429
+    r = client.post(f"/api/sessions/{sid}/voice-turn", files={"audio": ("a.wav", b"RIFF", "audio/wav")})
+    assert r.status_code == 429
+
+
+def test_session_stops_after_the_turn_cap_over_the_api(client, monkeypatch):
+    from app import guard, session
+    monkeypatch.setattr(session, "MAX_TURNS", 3)
+    sid = client.post("/api/sessions", json={"plan_id": "blood-thinner"}).json()["session_id"]
+    client.llm.grades = [GradeOut(verdict="unsure", evidence_quote="", reason="r") for _ in range(6)]
+    last = None
+    for _ in range(4):
+        last = client.post(f"/api/sessions/{sid}/turn", json={"text": "hmm"}).json()
+    assert last["done"] and last["messages"][-1]["kind"] == "closing"
+    assert client.get(f"/api/sessions/{sid}/report").status_code == 200

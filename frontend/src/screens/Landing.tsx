@@ -43,7 +43,7 @@ export function Landing() {
   const vague = (x?: typeof b) => x?.by_label?.partial;
   const nums = [
     { v: a ? pct(a.ours_pass.accuracy, 1) : "96.7%", k: `agreement · baseline ${b ? pct(b.accuracy, 1) : "76.7%"}` },
-    { v: a ? `${a.ours_pass.parrot_caught.caught}/${a.ours_pass.parrot_caught.n}` : "30/30", k: `word-for-word echoes caught · baseline ${b ? `${b.parrot_caught.caught}/${b.parrot_caught.n}` : "2/30"}` },
+    { v: a ? `${a.ours_pass.parrot_caught.caught}/${a.ours_pass.parrot_caught.n}` : "30/30", k: `parroted answers caught · baseline ${b ? `${b.parrot_caught.caught}/${b.parrot_caught.n}` : "2/30"}` },
     { v: a && vague(a.ours_pass) ? `${vague(a.ours_pass)!.passed}/${vague(a.ours_pass)!.n}` : "1/30", k: `vague answers passed · baseline ${vague(b) ? `${vague(b)!.passed}/${vague(b)!.n}` : "14/30"}` },
   ];  return (
     <>

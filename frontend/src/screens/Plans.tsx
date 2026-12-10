@@ -37,7 +37,7 @@ export function Plans() {
   return (
     <>
       <div className="head">
-        <div><h1>Pick a plan</h1><p>Six made-up plans, or paste your own.</p></div>
+        <div><h1>Pick a plan</h1><p>Six made up plans, or paste your own.</p></div>
         <SyntheticTag />
       </div>
       {loading && <Loading label="Loading plans" />}

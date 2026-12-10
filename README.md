@@ -2,7 +2,7 @@
 
 A voice helper that checks whether a patient can actually **use** their care plan after a hospital visit, then tells the nurse exactly which parts did not land.
 
-> "Yes, I understand" is not evidence.
+> "Yes, I understand" is not proof.
 
 **Live app:** https://say-it-back-508139759160.us-central1.run.app · Everything in it uses made up (synthetic) patients and plans.
 
@@ -72,14 +72,14 @@ Honest reading: none of the three systems passed a dangerous answer, so safety o
 | Gemini 3.5 Transcribe | Turns the patient's speech into text, which they can check and fix before it is graded |
 | Gemini 3.8 Flash TTS | Speaks the helper's lines in a calm voice |
 
-Plain code (no AI) decides what happens next, checks every number, catches parroting and handles emergencies with a fixed message.
+Plain code (no AI) decides what happens next, checks every dose, time, date and frequency against the plan, catches parroting and handles emergencies with a fixed message.
 
 ## Safety and limits
 
 * Speaks only from the plan, and shows the plan line under every statement. Questions outside the plan get "please ask your care team" and are listed in the report.
 * If the patient says they have an emergency symptom right now, a fixed message tells them to call emergency services and the session stops.
 * When the grader is unsure it marks "not yet", never "understood". The report is a prompt for a nurse conversation, not a sign off.
-* Synthetic data only. Nothing is stored after the session, and there are no accounts.
+* Synthetic data only. Nothing is saved to disk, the server forgets a session after 30 idle minutes, and there are no accounts. Answers go to Vertex AI for grading.
 * Limits: replies in the evaluation are written, not spoken; speech recognition was not tested on older or impaired voices; one repeat run of the grader; small sample. Not a medical device.
 
 More: [security review](docs/SECURITY_REVIEW.md) · [design notes](docs/DESIGN.md) · [test log](docs/TEST_LOG.md)
@@ -102,6 +102,6 @@ You need Python 3.12, Node 22 and a Google Cloud project with Vertex AI turned o
 
 Tests: `pytest -q` (no network) or `pytest -q --live` (calls the real models).
 
-To put it on Cloud Run: `gcloud run deploy say-it-back --source . --region us-central1 --allow-unauthenticated --max-instances 2 --set-env-vars ENV=prod,GOOGLE_CLOUD_PROJECT=your-project`. The app limits requests per visitor and pauses itself after a set number of model calls per hour, so a public link cannot run up a large bill.
+To put it on Cloud Run: `gcloud run deploy say-it-back --source . --region us-central1 --allow-unauthenticated --max-instances 1 --set-env-vars ENV=prod,GOOGLE_CLOUD_PROJECT=your-project`. The app limits requests per visitor, caps the length of every field and pauses itself after a set number of model calls per hour and per day. One instance keeps those limits exact. Set a billing budget as well.
 
 Built for SLAY HACKS 2026.

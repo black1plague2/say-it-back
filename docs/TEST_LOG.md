@@ -55,3 +55,8 @@ The front end fetches every line of a turn at once and plays them in order, so a
 - Frozen holdout (eval/holdout_echo_v2.jsonl, frozen in feabc34) run exactly once with the final rule, 0 errors: reworded echoes caught 0/30 before, 29/30 after; real answers wrongly flagged 0/30 before and after; real answers passed 29/30 both.
 - Dev sets rescored offline from stored rows with the final rule: harder test echoes 1/40 to 31/40 (real 0/11 flagged); first 180 real answers flagged 2/45 to 4/45 (without the guard it was 9/45). Wrong passes unchanged on every set.
 - Live revision say-it-back-00003-plv: all pages 200, API docs off (SPA shell), live session plus 2 graded turns ok (15 s cold, 3 s warm), /api/eval serves the holdout numbers, no ERROR logs.
+
+## 10 Dec 2026, afternoon
+- `tests/test_speaker.py` 19 passed (2 new: dashes become commas, ranges read "to"); targeted session, pregen and safety tests 61 passed. Full suite not run (RAM rule).
+- Live rev say-it-back-00004-grw then 00005-v9p: pages 200, /api/eval shows 0.967 live agreement, live graded turn ok with no dash in the reply.
+- Video v3 draft 3: 156.3 s, -14.2 LUFS, peak -1.0; largest speech gap outside the title beat 0.39 s.
