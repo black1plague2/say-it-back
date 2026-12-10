@@ -50,11 +50,13 @@ We wrote 180 patient replies across 30 plan points (150 English, 30 Hindi and Hi
 
 | | Say It Back | Grader on its own | One line baseline |
 |---|---|---|---|
-| Agreement with labels | **97.8%** | 82.2% | 76.7% |
-| Cohen's kappa | **0.94** | 0.61 | 0.53 |
+| Agreement with labels | **96.7%** | 82.2% | 76.7% |
+| Cohen's kappa | **0.91** | 0.61 | 0.53 |
 | Word for word echoes caught | **30 of 30** | 0 of 30 | 2 of 30 |
-| Correct answers let through | 42 of 45 | 44 of 45 | 45 of 45 |
+| Correct answers let through | 40 of 45 | 44 of 45 | 45 of 45 |
 | Wrong or dangerous answers on critical points marked as understood | 0 of 57 | 0 of 57 | 0 of 57 |
+
+The Say It Back column is the live app, with the newer echo check described below (the first run without it scored 97.8%, kappa 0.94, 42 of 45 correct answers let through).
 
 Honest reading: none of the three systems passed a dangerous answer, so safety on its own does not separate them. Say It Back wins on catching vague and parroted answers. The parrot rule was changed once after the first run; the new rule was then checked on 30 separate replies written beforehand (30 of 30 right). The labels were written by an AI (Claude), not a clinician.
 

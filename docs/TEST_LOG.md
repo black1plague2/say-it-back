@@ -49,3 +49,9 @@ The front end fetches every line of a turn at once and plays them in order, so a
 - Found while profiling: the cached model client was created by several threads at once on first use, and a dropped duplicate closed the shared connection ("client has been closed"). It is now created once under a lock.
 - Turns that need a live speaker line (cue, re-teach, application after a parrot) still cost grader plus speaker, so they are the slow ones (2.5 to 8 s). Turns that pass and advance cost only the grader.
 - Backend: `pytest` 161 passed, 4 skipped; `pytest --live` 165 passed. `npm run build` clean.
+
+## 10 Dec 2026, iteration 2 (echo v2)
+- Backend `pytest` 203 passed, 4 skipped (4 new tests for the first person guard, red first then green). `npm run build` clean.
+- Frozen holdout (eval/holdout_echo_v2.jsonl, frozen in feabc34) run exactly once with the final rule, 0 errors: reworded echoes caught 0/30 before, 29/30 after; real answers wrongly flagged 0/30 before and after; real answers passed 29/30 both.
+- Dev sets rescored offline from stored rows with the final rule: harder test echoes 1/40 to 31/40 (real 0/11 flagged); first 180 real answers flagged 2/45 to 4/45 (without the guard it was 9/45). Wrong passes unchanged on every set.
+- Live revision say-it-back-00003-plv: all pages 200, API docs off (SPA shell), live session plus 2 graded turns ok (15 s cold, 3 s warm), /api/eval serves the holdout numbers, no ERROR logs.

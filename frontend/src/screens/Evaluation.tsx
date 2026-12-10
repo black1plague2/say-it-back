@@ -49,7 +49,7 @@ function Tile({ title, value, rows }: { title: string; value: string; rows: { na
 }
 
 function Tiles({ d }: { d: EvalData }) {
-  const o = d.summary.all.ours_pass, b = d.summary.all.baseline_pass;
+  const first = d.summary.all.ours_pass, o = d.echo_v2?.dev?.original_180_live_metrics ?? first, b = d.summary.all.baseline_pass;
   const frac = (c: { passed: number; n: number }) => `${c.passed}/${c.n}`;
   return (
     <section aria-label="Headline results">
@@ -66,7 +66,7 @@ function Tiles({ d }: { d: EvalData }) {
           { name: "Baseline", shown: frac(b.dangerous_false_pass), f: b.dangerous_false_pass.passed / b.dangerous_false_pass.n, base: true }]} />
       </div>
       <p className="verdict" style={{ marginTop: 32 }}>No system passed a dangerous answer. We win on vague answers and word-for-word echoes.</p>
-      <p className="note-line">Synthetic replies, labelled by an AI, one run. Limits are below.</p>
+      <p className="note-line">Synthetic replies, labelled by an AI. Ours is the live app with the newer echo check{o !== first ? ` (first run without it: ${pct(first.accuracy, 1)} agreement)` : ""}. Limits are below.</p>
     </section>
   );
 }

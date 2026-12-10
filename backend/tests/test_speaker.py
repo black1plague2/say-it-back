@@ -85,3 +85,18 @@ def test_forbidden_clearance_phrases_fall_back_to_the_template(bad):
     out = s.utter("cue", POINT)
     assert out == template("cue", POINT)
     assert s.guard_failures
+
+
+def test_em_dash_between_clauses_becomes_a_comma():
+    s = Speaker(FakeLLM(text=["It is like a misplaced key—you pick it up as soon as you notice."]))
+    out = s.utter("reteach", POINT)
+    assert "—" not in out and "–" not in out
+    assert out == "It is like a misplaced key, you pick it up as soon as you notice."
+
+
+def test_spaced_dashes_become_commas_and_number_ranges_read_to():
+    s = Speaker(FakeLLM(text=["Take 5 mg twice a day – about 12 hours apart — at 8 am and 8 pm."]))
+    out = s.utter("explain", POINT)
+    assert out == "Take 5 mg twice a day, about 12 hours apart, at 8 am and 8 pm."
+    s2 = Speaker(FakeLLM(text=["Take it 8–12 hours apart."]))
+    assert s2.utter("explain", POINT) == "Take it 8 to 12 hours apart."

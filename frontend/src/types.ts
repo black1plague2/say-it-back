@@ -104,7 +104,7 @@ export interface EchoV2Summary {
   genuine_passed: { n: number; passed: number };
   accuracy: number;
 }
-export interface EchoV2Run { run_at: string; note?: string; sets: Record<string, { before: EchoV2Summary; after: EchoV2Summary; errors: number }> }
+export interface EchoV2Run { run_at: string; note?: string; original_180_live_metrics?: EvalSystemSummary; sets: Record<string, { before: EchoV2Summary; after: EchoV2Summary; errors: number }> }
 export interface EvalData {
   model: string; run_at: string; seconds: number; question: string; method: string; errors: number;
   summary: { en: EvalSummary; hi: EvalSummary; all: EvalSummary };
