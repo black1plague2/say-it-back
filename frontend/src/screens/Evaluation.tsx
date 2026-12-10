@@ -6,7 +6,7 @@ import { api } from "../lib/api";
 import { useAsync } from "../lib/useAsync";
 import { pct } from "../lib/levels";
 import { Empty, ErrorBox, Loading } from "../components/States";
-import type { EvalData, EvalLabel, EvalSystem } from "../types";
+import type { EchoV2Summary, EvalData, EvalLabel, EvalSystem } from "../types";
 
 const SYSTEMS: { key: EvalSystem; name: string }[] = [
   { key: "ours_pass", name: "Say It Back" },
@@ -92,7 +92,7 @@ function HardTest({ d }: { d: EvalData }) {
           </tbody>
         </table>
       </div>
-      <p className="verdict">Reworded echoes mostly get through. Our parrot rule only catches near-copies, so it caught {echo(o)} here, the same as the grader alone.</p>
+      <p className="verdict">The first echo rule caught only {echo(o)} reworded echoes. The newer check below fixes this.</p>
       <p className="note-line">Written and labelled by an AI, before grading. The rule was not changed to fit this set.</p>
       <details>
         <summary>Harder test details</summary>
@@ -114,6 +114,34 @@ function HardTest({ d }: { d: EvalData }) {
           </table>
         </div>
       </details>
+    </section>
+  );
+}
+
+function EchoCheck({ d }: { d: EvalData }) {
+  const v = d.echo_v2, hold = v?.holdout?.sets.holdout, dev = v?.dev?.sets;
+  if (!hold || !dev) return null;
+  const c = (s: EchoV2Summary) => `${s.echoes_caught.caught}/${s.echoes_caught.n}`;
+  const f = (s: EchoV2Summary) => `${s.genuine_falsely_flagged.flagged}/${s.genuine_falsely_flagged.n}`;
+  const rows: [string, { before: EchoV2Summary; after: EchoV2Summary } | undefined][] = [
+    ["New replies, run once", hold], ["Harder test", dev.hard_set], ["First 180 replies", dev.original_180]];
+  return (
+    <section aria-labelledby="echo2">
+      <h2 id="echo2">Newer echo check</h2>
+      <p>The grader now also says when an answer only restates the helper's sentence. An answer in the patient's own voice ("I call the clinic") is never flagged on that alone.</p>
+      <div className="tbl-wrap">
+        <table>
+          <caption className="sr">Reworded echoes caught and real answers wrongly flagged, before and after the newer echo check</caption>
+          <thead><tr><th scope="col">Replies</th><th scope="col">Echoes caught, before to after</th><th scope="col">Real answers flagged, before to after</th></tr></thead>
+          <tbody>
+            {rows.filter(([, s]) => s).map(([name, s]) => (
+              <tr key={name}><th scope="row" className="pair-name">{name}</th><td className="pair"><span>{c(s!.before)}</span> to <b>{c(s!.after)}</b></td><td className="pair"><span>{f(s!.before)}</span> to <b>{f(s!.after)}</b></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="verdict">New replies, run once: {c(hold.after)} reworded echoes caught, {f(hold.after)} real answers flagged.</p>
+      <p className="note-line">{hold.after.echoes_caught.n * 2} new replies, written and labelled by an AI and frozen before the change. The own voice rule was added after the harder test and before this single run.</p>
     </section>
   );
 }
@@ -274,6 +302,7 @@ function Results({ d }: { d: EvalData }) {
       <Tiles d={d} />
       <Heat d={d} />
       <HardTest d={d} />
+      <EchoCheck d={d} />
       <div className="more">
         <Confusion d={d} />
         <Languages d={d} />

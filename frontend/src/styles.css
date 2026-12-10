@@ -311,6 +311,8 @@ details ul { margin: var(--s2) 0 0; padding-left: var(--s5); display: grid; gap:
 .heat td svg { vertical-align: -3px; margin-right: 4px; }
 .heat td.miss { outline: 2px dashed var(--lv-after_cue-ink); outline-offset: -2px; }
 .tbl-wrap { overflow-x: auto; }
+td.pair span, td.pair b { white-space: nowrap; }
+th.pair-name { min-width: 7.5em; }
 .more { display: grid; gap: var(--s2); }
 .more > details { border-top: 1px solid var(--line); }
 .more > details:last-child { border-bottom: 1px solid var(--line); }

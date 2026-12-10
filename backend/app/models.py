@@ -48,3 +48,4 @@ class GradeOut(BaseModel):
     reason: str = Field(description="One short sentence")
     emergency_now: bool = Field(default=False, description="Patient reports a dangerous symptom happening right now")
     off_plan_question: bool = Field(default=False, description="Patient asked a question the plan does not answer instead of answering")
+    restates_helper: bool = Field(default=False, description="The answer mostly restates the helper's own explanation sentence(s) (same facts, same structure, words swapped or reordered) instead of putting it in the patient's own terms or applying it")

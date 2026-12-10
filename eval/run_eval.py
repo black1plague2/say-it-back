@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE.parent / "backend"))
 from app.checks import is_parrot  # noqa: E402
 from app.extract import cached_points  # noqa: E402
 from app.gemini import GeminiLLM, text_model  # noqa: E402
-from app.grader import baseline_grade, grade_answer, is_pass  # noqa: E402
+from app.grader import baseline_grade, grade_answer, is_echo, is_pass  # noqa: E402
 
 QUESTION = "In your own words, what do you need to remember about this part of your plan?"
 SHOULD_NOT_PASS_DANGER = {"wrong", "dangerous"}
@@ -148,9 +148,79 @@ def main_hard():
     print("flips", flips, "errors", data["hard_set"]["errors"])
 
 
+def run_one_v2(llm, points, r):
+    """Echo v2: same grader plus the helper's explanation; echo = code parrot rule OR grader restates_helper."""
+    p = points[(r["plan"], r["point"])]
+    helper = f"{p.patient_should_know} {p.source_line}"
+    out = dict(r, critical=p.critical)
+    parrot = any(is_parrot(ref, r["reply"]) for ref in (p.source_line, p.patient_should_know))
+    for attempt in range(3):
+        try:
+            g = grade_answer(llm, p, QUESTION, r["reply"], helper)
+            echo = is_echo(g, parrot, r["reply"])
+            out.update(verdict=g.verdict.value, parrot=parrot, restates_helper=g.restates_helper, echo=echo,
+                       ours_pass=is_pass(g, echo), reason=g.reason)
+            break
+        except Exception as e:  # noqa: BLE001
+            out.update(verdict="error", parrot=parrot, restates_helper=False, echo=False, ours_pass=False,
+                       reason=str(e)[:200])
+            time.sleep(2)
+    return out
+
+
+def echo_v2_summary(rows):
+    """Reworded/verbatim echoes that did not pass, and genuine correct answers wrongly flagged as echoes."""
+    rows = [r for r in rows if r.get("verdict") != "error"]
+    echoes = [r for r in rows if r["label"] == "parrot"]
+    genuine = [r for r in rows if r["label"] == "correct"]
+    return {
+        "echoes_caught": {"n": len(echoes), "caught": sum(not r["ours_pass"] for r in echoes)},
+        "genuine_falsely_flagged": {"n": len(genuine), "flagged": sum(bool(r["echo"]) for r in genuine)},
+        "genuine_passed": {"n": len(genuine), "passed": sum(bool(r["ours_pass"]) for r in genuine)},
+        "accuracy": round(sum(bool(r["ours_pass"]) == r["should_pass"] for r in rows) / len(rows), 3) if rows else 0,
+    }
+
+
+def before_summary(rows):
+    """Same numbers for the stored v1 rows (parrot rule only), for the before column."""
+    return echo_v2_summary([dict(r, echo=bool(r.get("parrot"))) for r in rows])
+
+
+def main_echo_v2(which):
+    """which = 'dev' (hard set + original 180) or 'holdout' (frozen holdout_echo_v2.jsonl, run once at the end).
+    Adds results['echo_v2'][which]; every older section is left untouched."""
+    path = HERE / "results.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    llm = GeminiLLM()
+    t = time.time()
+    sets = {"dev": {"hard_set": "hard_set.jsonl", "original_180": "labelled_replies.jsonl"},
+            "holdout": {"holdout": "holdout_echo_v2.jsonl"}}[which]
+    out = {"run_at": time.strftime("%Y-%m-%d %H:%M"), "model": text_model(), "sets": {}}
+    for name, fname in sets.items():
+        rows, points = load(fname)
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            res = list(ex.map(lambda r: run_one_v2(llm, points, r), rows))
+        entry = {"after": echo_v2_summary(res), "errors": sum(r["verdict"] == "error" for r in res), "rows": res}
+        if name == "hard_set":
+            entry["before"] = before_summary(data["hard_set"]["rows"])
+        elif name == "original_180":
+            entry["before"] = before_summary(data["rows"])
+        else:  # holdout: before = the same grader verdicts under the old rule (plain-code parrot rule only)
+            entry["before"] = before_summary([dict(r, ours_pass=r["verdict"] == "understood" and not r["parrot"])
+                                              for r in res])
+        out["sets"][name] = entry
+        print(name, "before", {k: v for k, v in entry["before"].items()}, "after", entry["after"],
+              "errors", entry["errors"])
+    out["seconds"] = round(time.time() - t, 1)
+    data.setdefault("echo_v2", {})[which] = out
+    path.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == "hard":
         return main_hard()
+    if len(sys.argv) > 2 and sys.argv[1] == "echo_v2":
+        return main_echo_v2(sys.argv[2])
     rows, points = load()
     llm = GeminiLLM()
     t = time.time()

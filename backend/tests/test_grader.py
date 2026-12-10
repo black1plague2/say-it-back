@@ -1,4 +1,4 @@
-from app.grader import baseline_grade, grade_answer, is_pass
+from app.grader import baseline_grade, grade_answer, is_echo, is_pass
 from app.models import GradeOut, KeyPoint, Verdict
 from tests.fakes import FakeLLM
 
@@ -60,3 +60,60 @@ def test_baseline_grader_returns_bool():
     from app.grader import BaselineOut
     llm = FakeLLM(structured=[BaselineOut(understood=True)])
     assert baseline_grade(llm, POINT, "q", "twice a day") is True
+
+
+def test_helper_text_goes_into_the_prompt_and_restates_helper_comes_back():
+    llm = FakeLLM(structured=[g("understood", "two times every day", restates_helper=True)])
+    gr = grade_answer(llm, POINT, "How often?", "I take it two times every day", helper_text="Remember: twice daily, 12 hours apart.")
+    assert gr.restates_helper
+    prompt = llm.calls[0][1]
+    assert "Remember: twice daily, 12 hours apart." in prompt
+    assert "<<<\nI take it two times every day\n>>>" in prompt  # patient text still delimited
+
+
+def test_no_helper_text_means_no_helper_section_in_the_prompt():
+    llm = FakeLLM(structured=[g("understood", "two times every day")])
+    grade_answer(llm, POINT, "How often?", "I take it two times every day")
+    assert "HELPER" not in llm.calls[0][1]
+
+
+def test_echo_v2_off_leaves_the_prompt_without_helper_text_and_ignores_the_flag(monkeypatch):
+    monkeypatch.setenv("ECHO_V2", "0")
+    llm = FakeLLM(structured=[g("understood", "two times every day", restates_helper=True)])
+    gr = grade_answer(llm, POINT, "How often?", "I take it two times every day", helper_text="Remember: twice daily.")
+    assert "Remember: twice daily." not in llm.calls[0][1]
+    assert not is_echo(gr, parrot=False)
+
+
+def test_combined_echo_is_the_code_rule_or_the_grader_flag():
+    assert is_echo(g("understood", "x", restates_helper=True), parrot=False)
+    assert is_echo(g("understood", "x"), parrot=True)
+    assert not is_echo(g("understood", "x"), parrot=False)
+
+
+# --- echo v2 first-person guard (added after the dev run flagged 9/45 genuine answers; set before the holdout run)
+def _g(restates: bool):
+    from app.models import GradeOut, Verdict
+    return GradeOut(verdict=Verdict.understood, evidence_quote="x", missing=[], emergency_now=False,
+                    off_plan_question=False, reason="r", restates_helper=restates)
+
+
+def test_first_person_answer_is_not_an_echo_even_if_the_grader_says_it_restates():
+    from app.grader import is_echo
+    assert not is_echo(_g(True), False, "If the fever is still over 102 after two days I call the clinic.")
+    assert not is_echo(_g(True), False, "My next visit is on April 6 and I'll bring my inhaler.")
+
+
+def test_second_person_restatement_is_an_echo():
+    from app.grader import is_echo
+    assert is_echo(_g(True), False, "You should take it as soon as you remember the same day, not two at once.")
+
+
+def test_plain_code_parrot_is_an_echo_regardless_of_voice():
+    from app.grader import is_echo
+    assert is_echo(_g(False), True, "I take it as soon as I remember, never two at once.")
+
+
+def test_no_restatement_no_parrot_is_not_an_echo():
+    from app.grader import is_echo
+    assert not is_echo(_g(False), False, "You take it when you remember.")

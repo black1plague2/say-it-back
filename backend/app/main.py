@@ -181,7 +181,7 @@ def create_session(body: SessionIn, llm=Depends(get_llm)):
     if not pts:
         raise HTTPException(422, "No key points to teach.")
     turn_llm = _turn_llm(llm)
-    sess = Session(pts, lambda pt, q, t: grade_answer(turn_llm, pt, q, t), Speaker(turn_llm))
+    sess = Session(pts, lambda pt, q, t, h="": grade_answer(turn_llm, pt, q, t, h), Speaker(turn_llm))
     sess.plan_title = title  # type: ignore[attr-defined]
     try:
         sid = store.add(sess)

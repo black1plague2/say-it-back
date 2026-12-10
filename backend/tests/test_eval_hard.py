@@ -43,3 +43,36 @@ def test_frozen_hard_set_shape():
     assert len({r["plan"] for r in rows}) == 6
     assert all(r["reasoning"] and r["made_by"] for r in rows)
     assert all(r["should_pass"] == (r["label"] == "correct") for r in rows)
+
+
+def v2row(kind, label, verdict, parrot=False, restates=False, passed=None):
+    echo = parrot or restates
+    return {"id": "x", "kind": kind, "label": label, "should_pass": label == "correct", "verdict": verdict,
+            "parrot": parrot, "restates_helper": restates, "echo": echo,
+            "ours_pass": (verdict == "understood" and not echo) if passed is None else passed}
+
+
+def test_echo_v2_summary_counts_echoes_caught_and_genuine_answers_falsely_flagged():
+    rows = [
+        v2row("reworded_echo", "parrot", "understood", restates=True),
+        v2row("reworded_echo", "parrot", "understood"),
+        v2row("genuine", "correct", "understood"),
+        v2row("genuine", "correct", "understood", restates=True),
+        v2row("genuine", "correct", "partial"),
+    ]
+    s = run_eval.echo_v2_summary(rows)
+    assert s["echoes_caught"] == {"n": 2, "caught": 1}
+    assert s["genuine_falsely_flagged"] == {"n": 3, "flagged": 1}
+    assert s["genuine_passed"] == {"n": 3, "passed": 1}
+
+
+def test_echo_v2_summary_ignores_errored_rows():
+    rows = [v2row("genuine", "correct", "error"), v2row("genuine", "correct", "understood")]
+    assert run_eval.echo_v2_summary(rows)["genuine_falsely_flagged"]["n"] == 1
+
+
+def test_frozen_echo_holdout_shape():
+    rows = [json.loads(l) for l in (EVAL / "holdout_echo_v2.jsonl").read_text(encoding="utf-8").splitlines() if l]
+    assert sum(r["kind"] == "reworded_echo" for r in rows) == 30
+    assert sum(r["kind"] == "genuine" for r in rows) == 30
+    assert len({r["plan"] for r in rows}) == 6

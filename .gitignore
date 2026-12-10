@@ -18,3 +18,26 @@ video/composition/assets/deck/
 video/composition/assets/stills/
 video/composition/assets/vo/
 video/composition/.hyperframes/
+video/v3/assets/footage/
+video/v3/assets/music/
+video/v3/assets/vo/
+video/v3/assets/vo_t/
+video/v3/renders/
+video/v3/.hyperframes/
+video/v3/.media/
+video/v3/audit/
+
+# old video pipeline scratch (v1/v2)
+video/say-it-back-v1.mp4
+video/*.log
+video/overlays/
+video/beats.py
+video/build.py
+video/make_vo.py
+video/make_vo_sapi.ps1
+video/overlay.html
+video/record.py
+video/record3.py
+video/render_overlays.py
+video/s3_offsets.json
+video/tighten_vo.py

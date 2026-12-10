@@ -98,12 +98,20 @@ export interface RunToRun {
   n: number; verdict_flips: number; pass_flips: number;
   flipped: { id: string; label: string; reply: string; run1: string; run2: string }[];
 }
+export interface EchoV2Summary {
+  echoes_caught: { n: number; caught: number };
+  genuine_falsely_flagged: { n: number; flagged: number };
+  genuine_passed: { n: number; passed: number };
+  accuracy: number;
+}
+export interface EchoV2Run { run_at: string; note?: string; sets: Record<string, { before: EchoV2Summary; after: EchoV2Summary; errors: number }> }
 export interface EvalData {
   model: string; run_at: string; seconds: number; question: string; method: string; errors: number;
   summary: { en: EvalSummary; hi: EvalSummary; all: EvalSummary };
   rows: EvalRow[];
   hard_set?: HardSet;
   run_to_run?: RunToRun;
+  echo_v2?: { dev?: EchoV2Run; holdout?: EchoV2Run; decision?: string };
   parrot_rule: {
     version: number; revised: string; why: string;
     v1_on_frozen_set: { accuracy: number; kappa: number; correct_answers_passed: EvalCount & { n: number }; parrot_caught: { n: number; caught: number } };

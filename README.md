@@ -37,7 +37,7 @@ flowchart TD
 
 ## What makes it different
 
-* **Repeating is not understanding.** Every critical point ends with a real life "what would you do if" question, so a patient who only repeats the words still has to show they can use them. A check in plain code also flags word for word echoes (it misses reworded ones; see the harder test below).
+* **Repeating is not understanding.** Every critical point ends with a real life "what would you do if" question, so a patient who only repeats the words still has to show they can use them. A check in plain code flags word for word echoes, and the grader also flags answers that only reword the helper's sentence, unless the patient speaks in their own voice ("I call the clinic").
 * **A ladder, not pass or fail.** Each point ends as said unprompted, said after a hint, said after re teaching, or not yet. The nurse sees how hard each one was, with the patient's own words as proof.
 * **It shows its own mistakes.** An Evaluation page publishes how often the grader gets it wrong, next to a simple baseline.
 * **The voice cannot improvise.** It only speaks lines our code produced and checked. Every dose, time and date it says is matched against the original plan line first.
@@ -59,6 +59,8 @@ We wrote 180 patient replies across 30 plan points (150 English, 30 Hindi and Hi
 Honest reading: none of the three systems passed a dangerous answer, so safety on its own does not separate them. Say It Back wins on catching vague and parroted answers. The parrot rule was changed once after the first run; the new rule was then checked on 30 separate replies written beforehand (30 of 30 right). The labels were written by an AI (Claude), not a clinician.
 
 **Harder test (added after a judge said the echoes were too easy).** 70 newer replies, also written and labelled by an AI before grading: 40 echoes with the helper's sentence reworded, and 30 tricky ones (hedged, incomplete, wrong numbers, half right, typos). Reworded echoes caught: Say It Back 1 of 40, grader alone 0 of 40, baseline 0 of 40. So the parrot rule only catches near copies. Tricky replies judged right: 30 of 30 for Say It Back and for the grader alone, 27 of 30 for the baseline. We did not change the rule to fit this set. Run to run, a second pass over the first 180 replies changed 2 grader verdicts and no pass or fail decisions.
+
+**Newer echo check (10 Dec).** We added the grader's "only restates the helper" flag, plus a rule that an answer in the patient's own voice is never flagged on that alone. Before running it, we froze 60 new AI written replies (30 reworded echoes, 30 real answers in the patient's own words) and ran them exactly once. Reworded echoes caught went from 0 of 30 to 29 of 30, with 0 of 30 real answers wrongly flagged. On the harder test it went from 1 of 40 to 31 of 40. The cost: on the first 180 replies, real answers wrongly flagged rose from 2 of 45 to 4 of 45. Wrong passes did not rise on any set. The own voice rule was added after the harder test run and before the single run on the new replies.
 
 ## AI inside
 

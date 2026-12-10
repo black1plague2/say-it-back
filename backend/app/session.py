@@ -10,7 +10,7 @@ from typing import Callable, Literal
 from pydantic import BaseModel
 
 from .checks import is_parrot
-from .grader import is_pass
+from .grader import is_echo, is_pass
 from .models import GradeOut, KeyPoint, Level, Verdict
 from .safety import EMERGENCY_MESSAGE, OFF_PLAN_MESSAGE, emergency_phrase
 
@@ -72,7 +72,7 @@ class PointState:
     attempts: list[Attempt] = field(default_factory=list)
 
 
-GradeFn = Callable[[KeyPoint, str, str], GradeOut]
+GradeFn = Callable[..., GradeOut]  # (point, question, patient_text, helper_text) -> GradeOut
 
 
 class Session:
@@ -218,7 +218,7 @@ class Session:
         st = self.cur
         task = st.stage
         try:
-            grade = self._grade(st.point, self._task_question, text)
+            grade = self._grade(st.point, self._task_question, text, self._last_teach)
         except Exception:
             grade = GradeOut(verdict=Verdict.unsure, evidence_quote="", reason="Grader unavailable.")
 
@@ -235,7 +235,7 @@ class Session:
         parrot = False
         if task == "say_back":
             refs = [self._last_teach, st.point.source_line]
-            parrot = any(is_parrot(r, text) for r in refs if r)
+            parrot = is_echo(grade, any(is_parrot(r, text) for r in refs if r), text)
         passed = is_pass(grade, parrot)
         self.transcript[-1].update(verdict=grade.verdict.value, parrot=parrot, passed=passed,
                                    evidence_quote=grade.evidence_quote, missing=list(grade.missing))

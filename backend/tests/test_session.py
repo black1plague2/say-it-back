@@ -29,8 +29,9 @@ class FakeGrader:
         self.grades = list(grades)
         self.asked = []
 
-    def __call__(self, point, question, text):
+    def __call__(self, point, question, text, helper=""):
         self.asked.append((point.id, question, text))
+        self.helpers = getattr(self, "helpers", []) + [helper]
         g = self.grades.pop(0)
         if isinstance(g, Exception):
             raise g
@@ -197,3 +198,36 @@ def test_blank_answer_re_asks_without_using_a_cue_or_an_attempt():
     assert gr.asked == [] and not s._states[0].cue_used and s._states[0].attempts == []
     s.turn("with breakfast daily")
     assert levels(s)["p1"] == "unprompted"
+
+
+def test_reworded_echo_flagged_by_grader_goes_to_application_question_even_when_not_critical():
+    s, _ = make([kp(1)], G("understood", restates_helper=True), G("understood"))
+    s.start()
+    r = s.turn("Medicine one is to be had with breakfast daily.")
+    assert kinds(r)[-2:] == ["info", "apply"]
+    assert s._states[0].parroted and not s._states[0].finished
+    s.turn("I would take it once I remember")
+    assert levels(s)["p1"] == "after_cue"  # an echoed say-back can never be "unprompted"
+
+
+def test_restates_helper_is_ignored_when_echo_v2_is_off(monkeypatch):
+    monkeypatch.setenv("ECHO_V2", "0")
+    s, _ = make([kp(1)], G("understood", restates_helper=True))
+    s.start()
+    s.turn("Medicine one is to be had with breakfast daily.")
+    assert levels(s)["p1"] == "unprompted"
+
+
+def test_restates_helper_on_the_application_answer_is_not_an_echo():
+    s, _ = make([kp(1, critical=True)], G("understood"), G("understood", restates_helper=True))
+    s.start()
+    s.turn("with breakfast each day")
+    s.turn("I would take it when I remember")
+    assert levels(s)["p1"] == "unprompted"
+
+
+def test_grader_is_given_the_helper_s_last_explanation():
+    s, gr = make([kp(1)], G("understood"))
+    s.start()
+    s.turn("with breakfast each day")
+    assert "Explain p1" in gr.helpers[0]
